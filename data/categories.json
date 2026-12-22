@@ -1,0 +1,22 @@
+{
+  "_about": "Starting guesses for a store's costs, as % of sales. cogs = goods, labor = all wages incl. a manager, var = card fees, supplies, delivery; rent and other are turned into fixed dollars. Only the food rows lean on published medians (see README); the rest are judgment calls.",
+  "burger":     {"label": "Burgers", "cogs": 32.4, "labor": 32.6, "var": 4, "rent": 5.2, "other": 6},
+  "chicken":    {"label": "Chicken", "cogs": 32.4, "labor": 32.6, "var": 4, "rent": 5.2, "other": 6},
+  "pizza":      {"label": "Pizza", "cogs": 32.4, "labor": 32.6, "var": 4, "rent": 5.2, "other": 6},
+  "sandwich":   {"label": "Sandwiches", "cogs": 32.4, "labor": 32.6, "var": 4, "rent": 5.2, "other": 6},
+  "mexican":    {"label": "Mexican", "cogs": 32.4, "labor": 32.6, "var": 4, "rent": 5.2, "other": 6},
+  "otherfood":  {"label": "Other fast food", "cogs": 32.4, "labor": 32.6, "var": 4, "rent": 5.2, "other": 6},
+  "snack":      {"label": "Coffee, dessert, snacks", "cogs": 32.4, "labor": 32.6, "var": 4, "rent": 5.2, "other": 6},
+  "sitdown":    {"label": "Sit-down restaurants", "cogs": 30, "labor": 36.5, "var": 3, "rent": 6, "other": 7},
+  "fitness":    {"label": "Fitness", "cogs": 3, "labor": 32, "var": 5, "rent": 20, "other": 12},
+  "beauty":     {"label": "Beauty and wellness", "cogs": 8, "labor": 45, "var": 4, "rent": 13, "other": 8},
+  "education":  {"label": "Education and child care", "cogs": 4, "labor": 45, "var": 4, "rent": 14, "other": 8},
+  "home":       {"label": "Home services", "cogs": 20, "labor": 35, "var": 10, "rent": 3, "other": 12},
+  "care":       {"label": "Senior and home care", "cogs": 2, "labor": 62, "var": 4, "rent": 2, "other": 10},
+  "auto":       {"label": "Auto services", "cogs": 28, "labor": 28, "var": 5, "rent": 9, "other": 8},
+  "retail":     {"label": "Retail stores", "cogs": 55, "labor": 16, "var": 3, "rent": 8, "other": 5},
+  "business":   {"label": "Shipping, print, business", "cogs": 35, "labor": 26, "var": 4, "rent": 9, "other": 8},
+  "pet":        {"label": "Pet services", "cogs": 20, "labor": 38, "var": 4, "rent": 10, "other": 8},
+  "realestate": {"label": "Real estate offices", "cogs": 62, "labor": 12, "var": 3, "rent": 6, "other": 5},
+  "hotel":      {"label": "Hotels", "cogs": 5, "labor": 30, "var": 15, "rent": 5, "other": 15}
+}

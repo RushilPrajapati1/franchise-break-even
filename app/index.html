@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Franchise break-even calculator</title>
+<meta name="claude:search" content="A calculator for someone thinking of buying a franchise store. Pick one of 186 US franchise brands, enter one store's price, sales and costs, and see the yearly and daily sales it needs to break even, the cash left after the loan, how long the money takes to come back and the highest price worth paying. It also takes a buyer's own cash and living costs and sorts the brands into what fits now and what doesn't, saves stores to compare and lists every brand's fees, investment and sales. Plain white page with one yellow highlight; a franchise ROI or payback calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--soft:light-dark(#f1f3f4,#1b2127);--ink:light-dark(#101418,#eef1f3);--mute:light-dark(#56616b,#a5b0b9);--rule:light-dark(#d5dade,#323b43);--slab:#ffd84a;--bad:light-dark(#b3261e,#ff9d94);--good:light-dark(#1c6b45,#7fd6a8);--slate:light-dark(#5d6d7a,#8fa1af)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:800}h2{font-size:26px}h3{font-size:18px}p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}.mute{color:var(--mute)}.small{font-size:14px}.num{font-variant-numeric:tabular-nums}
+input,select,button{font:inherit;color:inherit;font-size:16px;min-height:44px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);padding:6px 10px;width:100%}
+button{cursor:pointer;font-weight:700;width:auto;padding:6px 16px}button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th{text-align:left;font-size:14px;color:var(--mute);font-weight:600}th,td{padding:9px 10px;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{padding-left:0}.r{text-align:right}
+a{color:inherit}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute)}.stack td:first-child::before{content:none}}
+</style></head>
+<body>
+<style>
+.rt{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:14px;line-height:1;padding:6px 10px;border-radius:5px;white-space:nowrap;color:#101418}
+.rt.good{background:#5fd08f}.rt.caution{background:#ffc53d}.rt.bad{background:#c62828;color:#fff}.rt.none{background:var(--soft);color:var(--mute);font-weight:600}
+.verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 26px;align-items:center;padding:18px 0;border-top:2px solid var(--ink)}
+.verdict>.rt{font-size:22px;padding:14px 18px;gap:10px}.verdict p{font-size:16px}
+.checks{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0;font-size:14px}.checks .rt{font-size:13px;margin-bottom:7px}.checks span.t{display:block}
+@media(max-width:820px){.checks{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.verdict{grid-template-columns:minmax(0,1fr)}.verdict>.rt{justify-self:start}}@media(max-width:420px){.checks{grid-template-columns:minmax(0,1fr)}}
+.pick{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1.1fr) auto;gap:14px;align-items:end;padding:22px 0}
+.pick label,.f{display:grid;gap:4px;font-size:14px;font-weight:600}
+.seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center;padding:10px 0 26px}
+.hero h1{font-size:clamp(30px,4.2vw,50px)}.hero h1 mark{background:var(--slab);color:#101418;padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p{margin-top:14px;font-size:17px;max-width:56ch}
+.vs{display:grid;gap:14px}.vs div.t{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px}
+.vs .b{height:38px;background:var(--soft)}.vs .b i{display:block;height:100%;background:var(--slate)}.vs .b i.be{background:var(--slab)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:2px solid var(--ink);padding:14px 0 30px}
+.kpis b{display:block;font-size:clamp(20px,2.4vw,28px);line-height:1.2}
+.note{background:var(--soft);padding:12px 14px;border-radius:6px;font-size:15px;margin-bottom:18px}
+@media(max-width:820px){.pick,.hero{grid-template-columns:minmax(0,1fr)}.hero{gap:20px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.seg button{flex:1}}
+</style>
+<style>
+.tabs{display:flex;gap:26px;padding-top:14px;border-bottom:1px solid var(--rule)}.tabs a{padding:10px 0;font-weight:700;text-decoration:none;color:var(--mute);border-bottom:4px solid transparent;min-height:44px}.tabs a[aria-current=page]{color:var(--ink);border-color:var(--slab)}
+.me{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 26px}.me .f{grid-template-rows:auto 44px auto}
+#aHead{font-size:clamp(28px,3.8vw,44px);max-width:24ch}#aHead mark{background:var(--slab);color:#101418;padding:0 .14em}
+#aSub{margin:14px 0 22px;font-size:17px;max-width:70ch}
+#aTbl td button{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}#aTbl td button:focus-visible{outline:3px solid var(--slate)}
+#aTbl tr.g td{background:var(--soft);font-weight:800;padding:12px 10px}#aTbl tr.g span{font-weight:400}
+.abar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+@media(max-width:900px){.abar{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:820px){.me{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.me .f span{min-height:0}.abar{grid-template-columns:minmax(0,1fr)}#aTbl tr.g{display:block;padding:0}#aTbl tr.g td{display:block;text-align:left}}
+@media(max-width:480px){.me{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav class="wrap"><div class="tabs"><a href="#store" id="tStore" aria-current="page">Check one store</a><a href="#afford" id="tAfford">What can I afford?</a></div></nav>
+<div id="vAfford" class="wrap" hidden style="padding-top:26px;padding-bottom:50px">
+  <h1 id="aHead">What can you afford now?</h1>
+  <div class="me" id="me">
+    <label class="f"><span>Cash and savings ($)</span><input id="m-cash" inputmode="decimal" autocomplete="off" placeholder="e.g. 80,000"><small>Money you could move this month</small></label>
+    <label class="f"><span>Other money for the deal ($)</span><input id="m-other" inputmode="decimal" autocomplete="off" placeholder="0"><small>Partner, family gift, home equity already approved</small></label>
+    <label class="f"><span>Your living costs, a year ($)</span><input id="m-living" inputmode="decimal" autocomplete="off" placeholder="e.g. 60,000"><small>Include rent, taxes and your own debt payments</small></label>
+    <label class="f"><span>Income you'd still have, a year ($)</span><input id="m-income" inputmode="decimal" autocomplete="off" placeholder="0"><small>After tax. 0 if you'd quit your job to run the store</small></label>
+    <label class="f"><span>Savings you won't touch ($)</span><input id="m-reserve" inputmode="decimal" autocomplete="off"><small>Starts at 6 months of living costs</small></label>
+    <label class="f"><span>Share you'd pay in cash (%)</span><input id="m-down" inputmode="decimal" autocomplete="off" placeholder="20"><small>The rest is a loan. SBA loans need at least 10%</small></label>
+  </div>
+  <p id="aSub">Enter your cash to check it against every brand. Your numbers stay in this browser.</p>
+  <div id="aOut" hidden>
+    <div class="abar"><select id="a-place" aria-label="Where"></select><select id="a-mode" aria-label="Buy or open"><option value="buy">Buying an existing store</option><option value="new">Opening a new store</option></select>
+      <select id="a-cat" aria-label="Type"></select>
+      <select id="a-sort" aria-label="Sort"><option value="rate">Best rating first</option><option value="left">Most left after your pay</option><option value="cash">Least cash needed</option><option value="pay">Earns its cost back fastest</option></select></div>
+    <p class="note" id="aNote"></p>
+    <table class="stack" id="aTbl"><thead><tr><th>Brand</th><th>Rating</th><th>Type</th><th class="r">Total cost</th><th class="r">Your cash</th><th class="r">Left a year</th><th class="r">Earns back cost</th><th>Why</th></tr></thead><tbody></tbody></table>
+    <p class="small mute" style="margin-top:16px;max-width:80ch">“Fits” means your cash covers the share you chose, the store pays you what you need, and it still earns 1.25 times its loan payments, a cushion lenders commonly want. It is not a loan approval: credit history, experience and collateral count too. Many brands also set minimum cash and net worth for buyers, which this data doesn't include, so ask before you spend money on a deal.</p>
+  </div>
+</div>
+<div id="vStore">
+<main class="wrap">
+  <div class="pick">
+    <label>Franchise<select id="brand"></select></label>
+    <label>Where<select id="place"></select></label>
+    <label>Which store? (your label)<input id="label" placeholder="e.g. 1578 Monterey Rd, San Jose" autocomplete="off"></label>
+    <div class="seg" role="group" aria-label="How you're buying"><button id="mBuy" aria-pressed="true">Buy existing store</button><button id="mNew" aria-pressed="false">Open a new one</button></div>
+  </div>
+  <section class="hero" aria-live="polite">
+    <div><h1 id="head">Loading…</h1><p id="sub"></p></div>
+    <div class="vs" id="vs"></div>
+  </section>
+  <section class="verdict" id="verdict" aria-live="polite"></section>
+  <div class="kpis" id="kpis"></div>
+  <p class="note" id="note" hidden></p>
+</main>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding-top:26px;padding-bottom:44px;border-top:1px solid var(--rule)}
+.set{margin-top:22px}.set h3{margin-bottom:10px}.fs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.f{align-content:start}.fs{align-items:end}.fs .f{align-self:stretch;grid-template-rows:auto 44px auto}.f span{display:flex;justify-content:space-between;gap:6px}@media(max-width:600px){.f span{min-height:42px;align-items:end}}.f em{flex:none;font-style:normal;font-weight:600;color:var(--mute);font-size:13px}.f em.you{color:var(--good)}
+.f small{font-weight:400;color:var(--mute);font-size:13px;line-height:1.35}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details summary::before{content:"+";width:1.2em}details[open] summary::before{content:"−"}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 116px;gap:10px;align-items:center;padding:4px 0;font-size:15px}
+.row .b{height:18px;background:var(--soft)}.row .b i{display:block;height:100%;background:var(--slate)}.row.left .b i{background:var(--slab)}
+#chart{width:100%;height:250px;display:block;margin-top:8px}.block{margin-bottom:34px}.block h3{margin-bottom:6px}
+.neg{color:var(--bad)}.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr);gap:30px}}
+@media(max-width:420px){.row{grid-template-columns:112px minmax(0,1fr) 92px;font-size:14px}}
+</style>
+<div class="wrap grid">
+  <section>
+    <h2>This store's numbers</h2>
+    <p class="mute" id="guess" style="margin-top:8px"></p>
+    <div id="fields"></div>
+    <div class="btns"><button class="main" id="save">Save this store to compare</button><button id="reset">Start this brand over</button></div>
+  </section>
+  <section>
+    <div class="block"><h3>Your own cash over time</h3><p class="small mute" id="chartNote"></p><svg id="chart" role="img" aria-label="Your running cash position by year"></svg></div>
+    <div class="block"><h3>Where a year of sales goes</h3><div id="split" style="margin-top:8px"></div></div>
+    <div class="block"><h3>If sales come in different</h3><table id="sens"><thead><tr><th>Sales</th><th class="r">Per year</th><th class="r">Cash left</th><th class="r">Your cash back</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</div>
+
+<style>#locTbl td button{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}#locTbl td button:focus-visible{outline:3px solid var(--slate)}#locTbl tr.on td{background:var(--soft)}#locTbl tr.on td:first-child{box-shadow:inset 5px 0 var(--slab);padding-left:14px}</style>
+<div class="wrap" style="padding-bottom:44px">
+  <h2 id="locH">Location</h2>
+  <p id="locP" style="margin:10px 0;max-width:80ch"></p><p id="locL" style="margin:0 0 14px"></p>
+  <table class="stack" id="locTbl"><thead><tr><th>Place</th><th>Rating</th><th class="r">Break-even sales</th><th class="r">Expected sales</th><th class="r">Left a year</th><th class="r">Local pay, an hour</th></tr></thead><tbody></tbody></table>
+  <p class="small mute" style="margin-top:12px;max-width:80ch">This table uses the brand's starting figures in every place, not the ones you typed. It shows how local wages, rent and prices move the math. It can't see the street, the competition or how popular the brand is there.</p>
+</div>
+
+<div class="wrap" id="cmpBox" hidden style="padding-bottom:44px">
+  <h2>Stores you're comparing</h2>
+  <p class="mute small" style="margin:8px 0">Saved in this browser only.</p>
+  <table class="stack"><thead><tr><th>Store</th><th>Rating</th><th class="r">Break-even sales</th><th class="r">Expected sales</th><th class="r">Cash left a year</th><th class="r">Cash you put in</th><th class="r">Your cash back</th><th></th></tr></thead><tbody id="cmp"></tbody></table>
+</div>
+
+<style>
+.all{background:var(--soft);padding:40px 0}.filt{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:16px 0}
+.all td button{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}.all td button:focus-visible{outline:3px solid var(--slate)}
+@media(max-width:600px){.filt{grid-template-columns:minmax(0,1fr)}}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;padding-top:40px;padding-bottom:50px}.how ul{padding-left:20px;margin:12px 0 0}.how li{margin-bottom:9px}
+@media(max-width:820px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+</div>
+<section class="all"><div class="wrap">
+  <h2 id="allH">Every brand</h2><p class="mute" style="margin-top:8px">Click a name to load it above. Investment is for opening a new store.</p>
+  <div class="filt"><input id="q" type="search" placeholder="Search brands" aria-label="Search brands"><select id="fc" aria-label="Category"></select>
+  <select id="fs" aria-label="Sort"><option value="name">Sort: A to Z</option><option value="lo">Lowest investment</option><option value="sales">Highest average sales</option><option value="load">Lowest royalty + ads</option><option value="ratio">Most sales per $ invested</option></select></div>
+  <table class="stack" id="tbl"><thead><tr><th>Brand</th><th>Type</th><th class="r">New-store investment</th><th class="r">Royalty + ads</th><th class="r">Average sales</th><th>Source</th></tr></thead><tbody></tbody></table>
+</div></section>
+<section class="wrap how">
+  <div><h2>How it works</h2><ul>
+    <li><b>Break-even sales</b> = (fixed costs + loan payments) ÷ the share of each sales dollar left after goods, hourly labor, card fees, royalty and ads.</li>
+    <li><b>Full cost earned back</b> treats the purchase as if you paid all cash, so borrowing can't make it look quicker. <b>Money back</b> on your own cash is faster only because the lender put up the rest.</li>
+    <li><b>Part of labor is fixed.</b> A store needs a manager and a minimum crew however slow it is. The calculator starts at 40% fixed.</li>
+    <li><b>The asking price guess</b> is 3 times the store's yearly cash before loan payments, and never under 15% of sales. Replace it with the real price.</li>
+    <li><b>Loan rate</b> starts at 10.25%: the SBA 7(a) cap for loans over $350,000 with prime at 7.25% (December 2026).</li>
+    <li><b>The rating</b> uses four checks: loan payments covered 1.25 times, sales able to fall 15%, full cost earned back by your target year, and $50K a year for you. All met is green. Any near miss makes it yellow. Red means a clear fail: loan not covered, under 5% cushion, over twice your target, or under $20K for you. These cut-offs are our judgment, not an industry standard.</li>
+    <li><b>Location</b> changes the starting figures only. Sales and the goods share follow local prices, labor follows local pay for that kind of job, and rent follows half of the local gap in housing rents, because no free source covers store rents everywhere. It doesn't change the cost to open a new store. Pay: <a href="https://www.bls.gov/oes/tables.htm">BLS, May 2025</a>. Prices and rents: <a href="https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area">BEA, 2025</a>. Minimum wage: <a href="https://www.nextep.com/blog/2027-minimum-wage-increases-for-states-and-cities/">Nextep, 2027</a>.</li>
+    <li>Results are before income tax and don't count what you could resell the store for.</li></ul></div>
+  <div><h2>What to replace first</h2><ul>
+    <li><b>Sales:</b> a brand average says little about one store. Ask the seller for three years of tax returns and monthly sales reports.</li>
+    <li><b>Rent:</b> read the lease, including how many years are left and the increases.</li>
+    <li><b>Labor and goods:</b> use the store's own profit and loss statement. Our starting costs are typical shares, not this brand's.</li>
+    <li><b>Repairs:</b> ask the franchisor which remodels come due on transfer.</li>
+    <li><b>Fees:</b> check the brand's current disclosure document. Some brands charge an existing store different rates from a new one.</li></ul>
+    <p class="small mute" style="margin-top:14px">Brand figures come from franchise disclosure documents as compiled by <a href="https://franchisecostsheet.com/en/">Franchise Cost Sheet</a> (80 brands) and <a href="https://franchisevs.com/">FranchiseVS</a> (106 brands), read December 21, 2026. A few sales figures are press estimates and say so. Estimates for planning, not financial advice, and not affiliated with any brand.</p></div>
+</section>
+
+<script src="calc.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const usd = v => (v < 0 ? '−' : '') + '$' + Math.abs(Math.round(v)).toLocaleString('en-US');
+const big = v => { const a = Math.abs(v), s = v < 0 ? '−$' : '$'; return a >= 1e6 ? s + (a / 1e6).toFixed(2) + 'M' : a >= 1e4 ? s + Math.round(a / 1e3) + 'K' : usd(v); };
+const yrs = p => p === null ? 'Not in 30 years' : p < 1 ? Math.max(1, Math.ceil(p * 12)) + ' months' : p.toFixed(1) + ' years';
+const r3 = v => { if (!v) return 0; const m = v >= 1e5 ? 5000 : v >= 1e4 ? 1000 : 100; return Math.round(v / m) * m; };
+const RATE = { good: ['●', 'Good deal', 'Good'], caution: ['▲', 'Be careful', 'Caution'], bad: ['✕', 'Bad deal', 'Bad'], none: ['', 'Not rated', 'Not rated'] };
+const chip = (l, long) => `<span class="rt ${l}"><span aria-hidden="true">${RATE[l][0]}</span>${RATE[l][long ? 1 : 2]}</span>`;
+const SAY = {
+  loan: x => x === Infinity ? 'No loan to cover' : x < 0 ? 'The store loses money before the loan' : `Earns ${x.toFixed(1)}× its loan payments (good: 1.25×)`,
+  cushion: x => x < 0 ? 'Expected sales are below break-even' : `Sales can fall ${Math.round(x * 100)}% before you lose money (good: 15%)`,
+  payback: (x, v) => x === null ? 'Never earns back its cost in 30 years' : `Earns back its cost in ${yrs(x)} (good: ${v.target} or less)`,
+  you: x => `${big(x)} a year for you, before tax (good: $50K)` };
+const KEY = 'franchise-break-even:v1', CUSTOM = '__custom';
+const F = {  // key: [label, unit, help]
+  price: ['', '$', ''], transfer: ['Transfer fee to the franchisor', '$', ''], extra: ['Closing, repairs, cash cushion', '$', ''],
+  sales: ['Yearly sales', '$', ''], ticket: ['Average order or visit', '$', 'Only used to turn sales into customers a day'],
+  cogs: ['Food or goods', '%', 'of sales'], labor: ['All labor', '%', 'of sales, with a manager'], varo: ['Card fees, supplies', '%', 'of sales'],
+  rent: ['Rent, a year', '$', ''], other: ['Utilities, insurance, other', '$', 'a year'], owner: ['Your own salary, a year', '$', '0 means you live on what is left'],
+  roy: ['Royalty', '%', 'of sales'], ad: ['Ad fund', '%', 'of sales'], fixed: ['Fixed franchise fees, a year', '$', 'software, tech, flat royalty'],
+  down: ['Cash you put down', '%', 'of the total cost; SBA loans need at least 10%'], rate: ['Loan rate', '%', ''], term: ['Loan length', 'years', ''],
+  target: ['Earn back the full cost in', 'years', 'Your goal; sets the highest price'], laborFixed: ['Labor that stays fixed', '%', 'of labor cost'],
+  ramp: ['First-year sales', '%', 'of a normal year'], growth: ['Sales growth', '%', 'a year'], inflation: ['Fixed-cost growth', '%', 'a year'] };
+const SETS = [['The purchase', ['price', 'transfer', 'extra', 'target']], ['Sales', ['sales', 'ticket']], ['Running costs', ['cogs', 'labor', 'varo', 'rent', 'other', 'owner']],
+  ['Franchise fees', ['roy', 'ad', 'fixed']], ['Loan', ['down', 'rate', 'term']]], MORE = ['laborFixed', 'ramp', 'growth', 'inflation'];
+const TICKET = { sitdown: 45, fitness: 50, beauty: 45, education: 300, home: 400, care: 250, auto: 110, retail: 40, business: 30, pet: 70, realestate: 9000, hotel: 95, snack: 11, pizza: 26 };
+let D, st = { brand: 'Popeyes', mode: 'buy', label: '', mine: {}, saved: [], me: {}, aMode: 'buy', place: 'US' };
+
+const brandOf = n => D.brands.find(b => b.name === n) || { name: 'My franchise', cat: 'burger', lo: 300000, hi: 700000, roy: 6, ad: 2, fixed: 0, sales: null, transfer: null, custom: true, note: 'Your own brand: replace the starting figures with the ones in its disclosure document.' };
+const JOB = { sitdown: 'food', fitness: 'personal', beauty: 'personal', education: 'personal', pet: 'personal', care: 'aide', home: 'clean', hotel: 'maid', auto: 'mech', retail: 'retail', business: 'retail', realestate: 'retail' };
+const JOBNAME = { fast: 'Fast food workers', food: 'Food service workers', personal: 'Personal care and service workers', aide: 'Home health aides', clean: 'Cleaners', maid: 'Hotel housekeepers', mech: 'Auto mechanics', retail: 'Retail salespeople' };
+const placeOf = id => D.places.find(p => p.id === id) || D.places[0], inPlace = p => p.id === 'US' ? '' : ' in ' + (/ area$/.test(p.name) || p.name === 'District of Columbia' ? 'the ' : '') + p.name;
+const factors = (b, p) => Calc.local(p, D.places[0], JOB[b.cat] || 'fast'), r1 = v => Math.round(v * 10) / 10;
+function defaults(b = brandOf(st.brand), mode = st.mode, m = st.mine, place = placeOf(st.place)) {
+  const c = D.categories[b.cat], L = factors(b, place), S = m.sales ?? Math.round((b.sales ?? c.medianSales ?? 800000) * L.price), base = S / L.price;
+  const d = { sales: S, ticket: TICKET[b.cat] || 14, cogs: r1(c.cogs * L.cogs), labor: r1(c.labor * L.labor), varo: c.var, rent: r3(base * c.rent / 100 * L.rent), other: r3(S * c.other / 100), owner: 0,
+    roy: b.roy ?? 0, ad: b.ad ?? 0, fixed: b.fixed ?? 0, down: 20, rate: 10.25, term: 10, target: 5, laborFixed: 40, ramp: mode === 'new' ? 80 : 100, growth: 0, inflation: 0,
+    transfer: mode === 'new' ? 0 : b.transfer ?? 10000, extra: r3(S * .05) };
+  const x = { ...d, ...m }, ebitda = S * (1 - (x.cogs + x.labor + x.varo + x.roy + x.ad) / 100) - x.rent - x.other - x.fixed;
+  d.price = mode === 'new' ? Math.round((b.lo + b.hi) / 2) : r3(Math.max(3 * ebitda, S * .15));
+  return d;
+}
+const values = () => ({ ...defaults(), ...st.mine });
+const fmt = (k, v) => F[k][1] === '$' ? Math.round(v).toLocaleString('en-US') : String(+(+v).toFixed(2));
+function help(k, b) {
+  if (k === 'price') return st.mode === 'new' ? `Disclosed range ${big(b.lo)} to ${big(b.hi)}; we start in the middle` : 'Use the real asking price';
+  if (k === 'transfer') return b.transfer == null ? 'No single figure found; $10,000 is a placeholder' : 'From the disclosure document';
+  const pl = placeOf(st.place), L = factors(b, pl), pc = x => (x >= 1 ? '+' : '−') + Math.round(Math.abs(x - 1) * 100) + '%', loc = pl.id !== 'US';
+  if (k === 'sales') return (b.sales ? `Brand average, ${b.salesNote}` : 'No published figure; this is typical for the category') + (loc ? `, ${pc(L.price)} for local prices` : '');
+  if (loc && k === 'labor') return `of sales; local pay is ${pc(L.wage)} vs. the U.S.`;
+  if (loc && k === 'rent') return `Includes ${pc(L.rent)} for local rents`;
+  if (k === 'fixed' && b.fixed == null) return 'None found in our source; check the agreement';
+  if ((k === 'roy' && b.roy == null) || (k === 'ad' && b.ad == null)) return 'Not found in our source; check the agreement';
+  return F[k][2];
+}
+const KNOWN = { roy: b => b.roy != null, ad: b => b.ad != null, fixed: b => b.fixed != null, transfer: b => b.transfer != null, sales: () => false };
+const TRACK = ['price', 'transfer', 'extra', 'sales', 'cogs', 'labor', 'varo', 'rent', 'other', 'roy', 'ad', 'fixed'];
+
+function buildFields() {
+  const b = brandOf(st.brand), v = values(), one = k => (st.mode === 'new' && k === 'transfer') ? '' :
+    `<label class="f"><span>${k === 'price' ? (st.mode === 'new' ? 'Cost to open' : 'Asking price') : F[k][0]} (${F[k][1]})<em data-t="${k}"></em></span><input id="i-${k}" data-k="${k}" inputmode="decimal" autocomplete="off" value="${esc(fmt(k, v[k]))}"><small>${esc(help(k, b))}</small></label>`;
+  const open = $('#more')?.open;
+  $('#fields').innerHTML = SETS.map(([h, ks]) => `<div class="set"><h3>${h}</h3><div class="fs">${ks.map(one).join('')}</div></div>`).join('') +
+    `<details class="set" id="more" ${open ? 'open' : ''}><summary>More assumptions</summary><div class="fs">${MORE.map(one).join('')}</div></details>`;
+}
+function draw() {
+  const b = brandOf(st.brand), v = values(), r = Calc.run(v), name = b.name, bad = !isFinite(r.be);
+  document.querySelectorAll('[data-k]').forEach(i => { if (i !== document.activeElement) i.value = fmt(i.dataset.k, v[i.dataset.k]); });
+  document.querySelectorAll('[data-t]').forEach(t => { const k = t.dataset.t, y = k in st.mine; t.textContent = y ? 'yours' : KNOWN[k]?.(b) && !b.custom ? 'filed' : TRACK.includes(k) ? 'guess' : ''; t.className = y ? 'you' : ''; });
+  const g = TRACK.filter(k => !(k in st.mine) && !(KNOWN[k]?.(b) && !b.custom) && !(st.mode === 'new' && k === 'transfer')).length;
+  $('#guess').textContent = g ? `${g} of these are still our guesses, marked “guess”. Replace them with the seller's figures and the answer becomes about this store.` : 'Every key figure is yours or from the franchise documents.';
+  $('#mBuy').setAttribute('aria-pressed', st.mode === 'buy'); $('#mNew').setAttribute('aria-pressed', st.mode === 'new');
+  const where = inPlace(placeOf(st.place)), who = st.label ? `${name} at ${st.label}` : (st.mode === 'new' ? `A new ${name}` : `This ${name}`) + where;
+  $('#head').innerHTML = bad ? `${esc(who)} <mark>can't break even</mark> at these costs` : `${esc(who)} needs <mark>${big(r.be)}</mark> a year to break even`;
+  const gap = v.sales / r.be - 1;
+  $('#sub').textContent = bad ? 'Goods, labor and franchise fees use up every dollar of sales, so selling more doesn\'t help. Check those percentages.' :
+    gap >= 0 ? `You expect ${big(v.sales)}. Sales could fall ${Math.round((1 - r.be / v.sales) * 100)}% before you'd have to put in more money.` :
+    `You expect ${big(v.sales)}, which is ${big(r.be - v.sales)} short. At these numbers you'd add money every year${r.storeCash > 0 ? ' until the loan is paid off' : ''}.`;
+  const mx = Math.max(v.sales, bad ? 0 : r.be), bar = (t, x, c) => `<div><div class="t"><span>${t}</span><span class="num">${isFinite(x) ? big(x) : 'none'}</span></div><div class="b"><i class="${c}" style="width:${isFinite(x) ? x / mx * 100 : 0}%"></i></div></div>`;
+  $('#vs').innerHTML = bar('Break-even, with loan payments', r.be, 'be') + bar('Break-even once the loan is paid', r.beNoLoan, '') + bar('Sales you expect', v.sales, '');
+  const q = Calc.rate(v), soft = TRACK.filter(k => ['price', 'sales', 'rent', 'labor', 'cogs'].includes(k) && !(k in st.mine)), hit = q.checks.filter(c => c.score === (q.level === 'bad' ? 0 : 1)).map(c => ({ loan: 'the loan', cushion: 'the thin sales cushion', payback: 'the slow payback', you: 'the low pay for you' })[c.key]);
+  $('#verdict').innerHTML = (soft.some(k => k === 'price' || k === 'sales') ? chip(q.level, 1).replace(' deal', ' on paper') : chip(q.level, 1)) + `<p><b>${q.level === 'good' ? 'It passes all four checks.' : `What holds it back: ${hit.join(', ').replace(/, ([^,]*)$/, ' and $1')}.`}</b> ${soft.length ? `Provisional: ${soft.map(k => ({ price: st.mode === 'new' ? 'opening cost' : 'price', sales: 'sales', rent: 'rent', labor: 'labor', cogs: 'goods' })[k]).join(', ')} still use our figures, so the rating can change once you enter the store's own.` : 'Rated on the store figures you entered.'}</p><ul class="checks">${q.checks.map(c => `<li>${chip(['bad', 'caution', 'good'][c.score])}<span class="t">${esc(SAY[c.key](c.value, v))}</span></li>`).join('')}</ul>`;
+  const mp = Calc.maxPrice(v), fp = Calc.fullPayback(v);
+  $('#kpis').innerHTML = [[bad ? 'n/a' : usd(r.be / 365), bad ? 'break-even sales a day' : `break-even sales a day, about ${Math.ceil(r.be / 365 / Math.max(.01, v.ticket)).toLocaleString()} orders or visits`],
+    [big(r.profit), `cash left a year after bills and the loan${v.owner ? '' : ', before paying yourself'}`, r.profit < 0], [yrs(fp), `for the store to earn back its full ${big(r.project)} cost. Your own ${big(r.cashIn)}: ${yrs(r.payback).toLowerCase()}`, fp === null],
+    [mp > 0 ? big(mp) : 'No price', mp > 0 ? `highest ${st.mode === 'new' ? 'opening cost' : 'price'} it can earn back in ${v.target} years` : `earns its cost back in ${v.target} years at these numbers`, !mp]]
+    .map(([n, l, x]) => `<div><b class="num ${x ? 'neg' : ''}">${n}</b><span class="small mute">${esc(l)}</span></div>`).join('');
+  const notes = [b.note, r.loan > 5e6 ? 'This loan is over $5 million, the most an SBA 7(a) loan allows.' : '', v.down < 10 ? 'SBA loans normally need at least 10% down.' : ''].filter(Boolean);
+  $('#note').hidden = !notes.length; $('#note').textContent = notes.join(' ');
+  const parts = [['Food or goods', v.sales * v.cogs / 100], ['Labor', v.sales * v.labor / 100], ['Franchise fees', v.sales * (v.roy + v.ad) / 100 + v.fixed], ['Rent', v.rent], ['Other running costs', v.sales * v.varo / 100 + v.other], ['Loan payments', r.debt], ...(v.owner ? [['Your salary', v.owner]] : []), ['Left for you', r.profit, 1]];
+  const pm = Math.max(...parts.map(p => p[1]));
+  $('#split').innerHTML = parts.map(([l, x, e]) => `<div class="row ${e ? 'left' : ''}"><span>${l}</span><span class="b"><i style="width:${Math.max(0, x / pm * 100)}%"></i></span><span class="r num ${x < 0 ? 'neg' : ''}">${big(x)}</span></div>`).join('');
+  // the crew the store keeps on doesn't shrink with sales, so hold its dollars still
+  const at = m => { const s = v.sales * m, lf = v.labor * v.laborFixed / 100; return Calc.run({ ...v, sales: s, labor: v.labor - lf, laborFixed: 0, other: v.other + r.laborFixed }); };
+  $('#sens tbody').innerHTML = [.8, .9, 1, 1.1, 1.2].map(m => { const q = at(m); return `<tr ${m === 1 ? 'style="font-weight:700"' : ''}><td>${m === 1 ? 'As entered' : (m > 1 ? '+' : '−') + Math.round(Math.abs(m - 1) * 100) + '%'}</td><td class="r num">${big(v.sales * m)}</td><td class="r num ${q.profit < 0 ? 'neg' : ''}">${big(q.profit)}</td><td class="r">${yrs(q.payback)}</td></tr>`; }).join('');
+  chart(r, v); compare(); location2(b, v);
+}
+function location2(b, v) {
+  const us = D.places[0], p = placeOf(st.place), job = JOB[b.cat] || 'fast', L = factors(b, p), vs = x => Math.abs(x - 1) < .015 ? 'about the U.S. average' : `${Math.round(Math.abs(x - 1) * 100)}% ${x > 1 ? 'above' : 'below'} the U.S. average`;
+  const row = q => { const x = { ...defaults(b, st.mode, {}, q), down: v.down, owner: v.owner, target: v.target }; return { q, x, r: Calc.run(x), l: b.sales && b.roy != null ? Calc.rate(x).level : 'none' }; };
+  let rows, all = D.places.filter(q => q.id !== 'US');
+  if (p.id === 'US') { const s = all.map(row).sort((a, c) => c.r.profit - a.r.profit); rows = [row(us), ...s.slice(0, 5), ...s.slice(-3)]; }
+  else rows = [row(p), ...all.filter(q => q.st === p.st && q.id !== p.id).map(row).sort((a, c) => c.r.profit - a.r.profit), row(us)];
+  $('#locH').textContent = p.id === 'US' ? 'How places compare' : 'What ' + (inPlace(p).slice(4)) + ' does to the deal';
+  $('#locP').textContent = p.id === 'US' ? 'You haven\'t picked a place, so these are national averages. Below: the five places where this brand\'s starting figures leave the most, then the three that leave the least.' :
+    `${JOBNAME[job]} earn $${p[job].toFixed(2)} an hour on average, ${vs(L.wage)}. Prices are ${vs(L.price)} and housing rents are ${vs(p.rent / us.rent)}. ${p.st === 'DC' ? 'D.C.' : D.places.find(q => q.st === p.st && q.id.length === 2).name}'s minimum wage is $${p.min.toFixed(2)} from January 1, 2027; some cities set a higher one.`;
+  const S = D.places.find(q => q.st === p.st && q.id.length === 2), bay = ['41860', '41940'].includes(p.id);
+  $('#locL').innerHTML = p.id === 'US' ? '' : `<a href="https://www.bizbuysell.com/${bay ? 'california/san-francisco-bay-area' : S.name.toLowerCase().replace(/ /g, '-')}-established-businesses-for-sale/" target="_blank" rel="noopener">See businesses for sale in ${bay ? 'the Bay Area' : S.id === '11' ? 'D.C.' : esc(S.name)} on BizBuySell</a>`;
+  const H = ['Place', 'Rating', 'Break-even sales', 'Expected sales', 'Left a year', 'Local pay, an hour'];
+  $('#locTbl tbody').innerHTML = rows.map(({ q, x, r, l }) => `<tr class="${q.id === p.id ? 'on' : ''}">` + [`<button data-p="${q.id}">${q.id === 'US' ? 'U.S. average' : esc(q.name)}</button>${q.id.length === 2 && q.id !== 'US' ? ' <span class="mute small">statewide</span>' : ''}`, chip(l), isFinite(r.be) ? big(r.be) : 'none', big(x.sales), big(r.profit), '$' + q[job].toFixed(2)].map((c, j) => `<td data-l="${H[j]}" class="${j > 1 ? 'r num' : ''} ${j === 4 && r.profit < 0 ? 'neg' : ''}">${c}</td>`).join('') + '</tr>').join('');
+}
+function setPlace(id) { st.place = id; $('#place').value = $('#a-place').value = id; buildFields(); draw(); if (!$('#vAfford').hidden) affordView(); keep(); }
+let last;
+function chart(r, v) {
+  last = [r, v]; const el = $('#chart'), W = el.clientWidth, H = 250; if (!W) return;
+  const n = Math.min(30, Math.max(10, Math.ceil((r.payback ?? 12) + 3))), y = r.years.slice(0, n + 1), lo = Math.min(0, ...y), hi = Math.max(0, ...y), sp = hi - lo || 1;
+  const L = 64, X = i => L + i / n * (W - L - 14), Y = q => 14 + (hi - q) / sp * (H - 44);
+  $('#chartNote').textContent = `Starts at the ${big(r.cashIn)} you put in. ${r.payback === null ? 'It never gets back to zero.' : `Back to zero after ${yrs(r.payback)}.`}${v.term < n && r.loan > 0 ? ` The loan ends in year ${v.term}.` : ''}`;
+  const step = n > 15 ? 5 : 2, ticks = [...new Set([lo, 0, hi])];
+  el.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  el.innerHTML = ticks.map(t => `<line x1="${L}" x2="${W - 14}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--${t ? 'rule' : 'ink'})"/>${t && Math.abs(Y(t) - Y(0)) < 16 ? '' : `<text x="${L - 8}" y="${Y(t) + 4}" text-anchor="end" font-size="13" fill="var(--mute)">${t ? big(t) : '$0'}</text>`}`).join('') +
+    y.map((_, i) => i % step ? '' : `<text x="${X(i)}" y="${H - 6}" text-anchor="middle" font-size="13" fill="var(--mute)">${i ? i : 'Start'}</text>`).join('') +
+    `<polyline fill="none" stroke="var(--slate)" stroke-width="3" stroke-linejoin="round" points="${y.map((q, i) => X(i) + ',' + Y(q)).join(' ')}"/>` +
+    (r.payback !== null && r.payback <= n ? `<circle cx="${X(r.payback)}" cy="${Y(0)}" r="7" fill="var(--slab)" stroke="var(--ink)" stroke-width="2"/>` : '');
+}
+function compare() {
+  $('#cmpBox').hidden = !st.saved.length;
+  $('#cmp').innerHTML = st.saved.map((s, i) => { const L = ['Store', 'Rating', 'Break-even sales', 'Expected sales', 'Cash left a year', 'Cash you put in', 'Your cash back', ''], r = Calc.run(s.v), c = [`<button data-load="${i}">${esc(s.brand === CUSTOM ? 'My franchise' : s.brand)}${s.label ? ', ' + esc(s.label) : ''}${s.place && s.place !== 'US' ? ' <span class="mute small">' + esc(placeOf(s.place).name) + '</span>' : ''}</button>`, chip(Calc.rate(s.v).level), isFinite(r.be) ? big(r.be) : 'none', big(s.v.sales), big(r.profit), big(r.cashIn), yrs(r.payback), `<button data-del="${i}" aria-label="Remove">Remove</button>`];
+    return '<tr>' + c.map((x, j) => `<td data-l="${L[j]}" class="${j > 1 && j < 7 ? 'r num' : ''} ${j === 4 && r.profit < 0 ? 'neg' : ''}">${x}</td>`).join('') + '</tr>'; }).join('');
+}
+const ratio = b => b.sales ? b.sales / ((b.lo + b.hi) / 2) : -1, load = b => b.roy == null ? 999 : b.roy + (b.ad || 0);
+function listed() {
+  const q = $('#q').value.trim().toLowerCase(), c = $('#fc').value, s = $('#fs').value;
+  return D.brands.filter(b => (!q || b.name.toLowerCase().includes(q)) && (!c || b.cat === c)).sort((a, b) => ({ name: 0, lo: a.lo - b.lo, sales: (b.sales || 0) - (a.sales || 0), load: load(a) - load(b), ratio: ratio(b) - ratio(a) })[s] || a.name.localeCompare(b.name));
+}
+function table() {
+  const rows = listed();
+  $('#tbl tbody').innerHTML = rows.map(b => `<tr><td><button data-b="${esc(b.name)}">${esc(b.name)}</button></td><td data-l="Type">${esc(D.categories[b.cat].label)}</td><td data-l="New-store investment" class="r num">${big(b.lo)} to ${big(b.hi)}</td><td data-l="Royalty + ads" class="r num">${b.roy == null ? 'varies' : b.roy === 0 && b.fixed ? 'flat fee' : +(b.roy + (b.ad || 0)).toFixed(2) + '%'}</td><td data-l="Average sales" class="r num">${b.sales ? big(b.sales) + (/estimate/i.test(b.salesNote) ? ' est.' : '') : 'not published'}</td><td data-l="Source"><a href="${esc(b.url)}">${esc(b.src)}</a>${b.fdd ? ', ' + esc(b.fdd) : ''}</td></tr>`).join('') || '<tr><td colspan="6">No brand matches. Pick “Another franchise” at the top and type in its figures.</td></tr>';
+}
+const ME = ['cash', 'other', 'living', 'income', 'reserve', 'down'];
+function mine() {
+  const m = st.me, reserve = m.reserve ?? Math.round((m.living || 0) / 2);
+  return { reserve, down: Math.max(10, m.down ?? 20), deal: Math.max(0, (m.cash || 0) - reserve) + (m.other || 0), need: Math.max(0, (m.living || 0) - (m.income || 0)) };
+}
+const GROUPS = { fits: ['Fits now', 'your cash covers it and the store covers its loan. Check the colour for whether it is worth it'], tight: ['Only with 10% down', 'a bigger loan, less room for a bad year'], weak: ['Cash is enough, the store isn\'t', 'at our starting costs it can\'t pay you and the loan with a cushion'], check: ['Cash is enough, can\'t judge the rest', 'missing or unusual figures'], short: ['Not yet', 'closest first'] };
+function affordView() {
+  const m = mine(), has = (st.me.cash || 0) + (st.me.other || 0) > 0; $('#m-reserve').placeholder = m.reserve.toLocaleString('en-US');
+  $('#aOut').hidden = !has;
+  if (!has) { $('#aHead').textContent = 'What can you afford now?'; $('#aSub').textContent = 'Enter your cash to check it against every brand. Your numbers stay in this browser.'; return; }
+  const top = Math.min(m.deal * 100 / m.down, m.deal + Calc.MAX_LOAN), mode = st.aMode, c = $('#a-cat').value;
+  $('#aHead').innerHTML = m.deal > 0 ? `Your cash can reach a store costing up to <mark>${big(top)}</mark>` : 'Your safety savings use up all your cash';
+  const all = D.brands.filter(b => (!c || b.cat === c) && b.name !== 'Chick-fil-A').map(b => {
+    const v = { ...defaults(b, mode, {}), down: m.down }, a = Calc.afford(v, m), mid = (b.lo + b.hi) / 2;
+    let why = { fits: `Earns ${a.cover === Infinity ? 'enough with no loan' : a.cover.toFixed(1) + '× its loan payments'}`, tight: 'Works at 10% down, not at your share', weak: a.r.profit < 0 ? `Short ${big(-a.r.profit)} a year after your pay` : `Only ${a.cover.toFixed(1)}× its loan payments`, short: `Need ${big(a.gap)} more cash` }[a.status];
+    if (a.status !== 'short') {
+      const odd = !b.sales ? 'No published sales' : b.roy == null ? 'Royalty not in our data' : mode === 'new' && b.sales > 4 * mid ? 'Average sales look like a large, long-running operation, not a new one' : '';
+      if (odd) { a.status = 'check'; why = odd; }
+      else if (mode === 'new' && a.status === 'fits' && Calc.afford({ ...v, price: b.hi }, m).status === 'short') why += '. High end of the range is over your budget';
+    }
+    return { b, ...a, why, rate: a.status === 'check' || !b.sales || b.roy == null || (mode === 'new' && b.sales > 4 * mid) ? 'none' : Calc.rate({ ...v, down: a.down, owner: m.need }).level, fp: Calc.fullPayback({ ...v, owner: m.need }) };
+  });
+  const O = { good: 0, caution: 1, bad: 2, none: 3 }, by = { rate: (x, y) => O[x.rate] - O[y.rate] || y.r.profit - x.r.profit, left: (x, y) => y.r.profit - x.r.profit, cash: (x, y) => x.r.cashIn - y.r.cashIn, pay: (x, y) => (x.fp ?? 99) - (y.fp ?? 99) }[$('#a-sort').value];
+  const n = k => all.filter(x => x.status === k).length;
+  $('#aSub').textContent = `${big(m.deal)} for the deal after keeping ${big(Math.min(m.reserve, st.me.cash || 0))} safe, with a loan for the rest.${m.need ? ` The store must also pay you ${big(m.need)} a year.` : ''} ${n('fits') || 'None'} of ${all.length} brands ${n('fits') === 1 ? 'fits' : 'fit'} now${n('tight') ? `, ${n('tight')} would with 10% down` : ''}.`;
+  $('#aNote').textContent = mode === 'buy' ? 'Prices here are our guess: 3 times the yearly cash an average store of that brand would make at typical costs. That makes brands look alike, so use this to see which sizes you can reach, then click a brand and enter the real asking price.' : 'Uses the middle of each brand\'s disclosed cost to open, first-year sales at 80% of the brand average, and typical costs for its type.';
+  $('#aNote').textContent += ' The rating judges the store itself; the groups show whether your cash is enough.';
+  $('#aNote').textContent += st.place === 'US' ? ' Pick a place above to use its wages, rent and prices.' : ` Wages, rent and prices are for ${inPlace(placeOf(st.place)).slice(4)}. We don't know which brands have stores there or accept new buyers, so check with the brand.`;
+  $('#aTbl tbody').innerHTML = Object.entries(GROUPS).map(([k, [h, d]]) => { const L = all.filter(x => x.status === k).sort(k === 'short' && $('#a-sort').value !== 'rate' ? (x, y) => x.gap - y.gap : by); if (!L.length) return '';
+    return `<tr class="g"><td colspan="8">${h} (${L.length}) <span class="mute small">${d}</span></td></tr>` + L.map(x => `<tr><td><button data-a="${esc(x.b.name)}">${esc(x.b.name)}</button></td><td data-l="Rating">${chip(x.rate)}</td><td data-l="Type">${esc(D.categories[x.b.cat].label)}</td><td data-l="Total cost" class="r num">${big(x.r.project)}</td><td data-l="Your cash" class="r num">${big(x.r.cashIn)}</td><td data-l="Left a year" class="r num ${x.r.profit < 0 ? 'neg' : ''}">${k === 'check' ? 'unknown' : big(x.r.profit)}</td><td data-l="Earns back cost" class="r">${k === 'check' ? 'unknown' : yrs(x.fp)}</td><td data-l="Why" class="small">${esc(x.why)}</td></tr>`).join(''); }).join('');
+}
+function view() {
+  const a = location.hash === '#afford'; $('#vAfford').hidden = !a; $('#vStore').hidden = a;
+  for (const [t, on] of [['#tAfford', a], ['#tStore', !a]]) on ? $(t).setAttribute('aria-current', 'page') : $(t).removeAttribute('aria-current');
+  if (a) affordView(); else if (last) chart(...last);
+}
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+function load1(n) { st.brand = n; st.mine = {}; $('#brand').value = n; buildFields(); draw(); keep(); }
+
+async function start(saved) {
+  try { st = { ...st, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch {}
+  if (saved?.brand) st = { ...st, ...saved };
+  st.me ||= {}; st.aMode ||= 'buy'; st.place ||= 'US';
+  window.claude?.hot?.snapshot?.(() => st);
+  try { const r = await fetch('data/franchises.json'); if (!r.ok) throw 0; D = await r.json(); }
+  catch { $('#head').textContent = 'Could not load the brand list'; $('#sub').textContent = 'Serve the app folder instead of opening the file directly (see the README).'; return; }
+  if (st.brand !== CUSTOM && !D.brands.some(b => b.name === st.brand)) { st.brand = 'Popeyes'; st.mine = {}; }
+  st.place = placeOf(st.place).id;
+  const byName = (a, b) => a.name.localeCompare(b.name), opt = p => `<option value="${p.id}">${esc(p.name)}${p.id.length > 2 ? ', ' + p.st : ''}</option>`;
+  $('#place').innerHTML = $('#a-place').innerHTML = `<option value="US">Anywhere in the U.S.</option><optgroup label="Metro areas">${D.places.filter(p => p.id.length > 2).sort(byName).map(opt).join('')}</optgroup><optgroup label="States">${D.places.filter(p => p.id.length === 2 && p.id !== 'US').sort(byName).map(opt).join('')}</optgroup>`;
+  $('#place').value = $('#a-place').value = st.place; $('#place').onchange = $('#a-place').onchange = e => setPlace(e.target.value);
+  $('#locTbl').onclick = e => { const i = e.target.dataset.p; if (i) { setPlace(i); scrollTo({ top: 0, behavior: 'smooth' }); } };
+  const cats = Object.entries(D.categories);
+  $('#brand').innerHTML = `<option value="${CUSTOM}">Another franchise (type your own)</option>` + cats.map(([k, c]) => `<optgroup label="${esc(c.label)}">${D.brands.filter(b => b.cat === k).map(b => `<option>${esc(b.name)}</option>`).join('')}</optgroup>`).join('');
+  $('#fc').innerHTML = '<option value="">All types</option>' + cats.map(([k, c]) => `<option value="${k}">${esc(c.label)}</option>`).join('');
+  $('#allH').textContent = `All ${D.brands.length} brands`; $('#brand').value = st.brand; $('#label').value = st.label;
+  $('#brand').onchange = e => load1(e.target.value);
+  $('#label').oninput = e => { st.label = e.target.value.trim(); draw(); keep(); };
+  const mode = m => { st.mode = m; for (const k of ['price', 'transfer', 'ramp']) delete st.mine[k]; buildFields(); draw(); keep(); };
+  $('#mBuy').onclick = () => mode('buy'); $('#mNew').onclick = () => mode('new');
+  $('#fields').addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; const t = e.target.value.replace(/[$,%\s]/g, ''), n = Number(t);
+    if (t === '' || !isFinite(n)) delete st.mine[k]; else st.mine[k] = k === 'growth' || k === 'inflation' ? Math.max(-50, Math.min(50, n)) : F[k][1] === '%' ? Math.max(0, Math.min(k === 'ramp' ? 300 : 100, n)) : k === 'term' ? Math.max(0, Math.min(30, n)) : Math.max(0, n);
+    draw(); keep(); });
+  $('#fields').addEventListener('focusout', () => setTimeout(draw));
+  $('#reset').onclick = () => load1(st.brand);
+  $('#save').onclick = () => { st.saved = [...st.saved, { brand: st.brand, label: st.label, mode: st.mode, place: st.place, mine: { ...st.mine }, v: values() }].slice(-12); draw(); keep(); $('#cmpBox').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+  $('#cmp').onclick = e => { const k = e.target.closest('button')?.dataset || {}, l = k.load, d = k.del; if (d != null) st.saved.splice(+d, 1); else if (l != null) { const s = st.saved[+l]; Object.assign(st, { brand: s.brand, label: s.label, mode: s.mode, place: placeOf(s.place).id, mine: { ...s.mine } }); $('#place').value = $('#a-place').value = st.place; $('#brand').value = st.brand; $('#label').value = st.label; buildFields(); scrollTo({ top: 0, behavior: 'smooth' }); } else return; draw(); keep(); };
+  $('#q').oninput = $('#fc').onchange = $('#fs').onchange = table;
+  $('#tbl').onclick = e => { const n = e.target.dataset.b; if (n) { load1(n); location.hash = 'store'; scrollTo({ top: 0, behavior: 'smooth' }); } };
+  new ResizeObserver(() => last && chart(...last)).observe($('#chart'));
+  $('#a-cat').innerHTML = $('#fc').innerHTML; $('#a-mode').value = st.aMode;
+  for (const k of ME) { const i = $('#m-' + k), show = () => { if (st.me[k] != null) i.value = st.me[k].toLocaleString('en-US'); }; show(); i.onblur = show;
+    i.oninput = () => { const t = i.value.replace(/[$,%\s]/g, ''), n = Number(t); if (t === '' || !isFinite(n) || n < 0) delete st.me[k]; else st.me[k] = k === 'down' ? Math.min(100, n) : n; affordView(); keep(); }; }
+  $('#a-mode').onchange = e => { st.aMode = e.target.value; affordView(); keep(); }; $('#a-cat').onchange = $('#a-sort').onchange = affordView;
+  $('#aTbl').onclick = e => { const n = e.target.dataset.a; if (!n) return; const m = mine(); st.mode = st.aMode; st.label = ''; $('#label').value = ''; load1(n); st.mine = { down: m.down, ...(m.need ? { owner: m.need } : {}) }; buildFields(); draw(); keep(); location.hash = 'store'; scrollTo(0, 0); };
+  addEventListener('hashchange', view);
+  buildFields(); table(); draw(); view();
+}
+const hot = window.claude?.hot; hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+</body></html>
