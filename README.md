@@ -47,6 +47,14 @@ The "HVAC business" tab places a typical independent HVAC company in each of 42 
 - Deal rating: the same four checks as franchises. Market rating: average percentile of homes per contractor and degree days; top third strong, bottom third weak.
 - These figures come out once a year, so the daily job doesn't touch them.
 
+## Analyze the data
+
+The "Analyze the data" tab (`app/analyze.js`) charts any measure, or one against another, and writes out the main findings: highest, lowest, middle value, correlation and outliers. Tables sort, and download as CSV.
+
+- Business types: `app/data/business_types.json`, 38 kinds of firms in 42 metro areas. Built by `scripts/build_business_types.py` from Census County Business Patterns 2023 and ACS 2025 households; the GitHub job runs it only if the file is missing.
+- Franchise brands and metro areas: the same data as the rest of the app.
+- Your own CSV or pasted table: read in the browser, never uploaded or saved.
+
 ## US stores, updated daily
 
 `.github/workflows/update-stores.yml` runs every day at 12:23 UTC, with a backup run at 18:41 (or from the Actions tab, "Run workflow"). It runs `scripts/update_stores.py`, saves changes to this repo, and Vercel then redeploys the site.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Franchise break-even calculator</title>
-<meta name="claude:search" content="A calculator for someone thinking of buying a franchise store. Pick one of 186 US franchise brands, enter one store's price, sales and costs, and see the yearly and daily sales it needs to break even, the cash left after the loan, how long the money takes to come back and the highest price worth paying. It also takes a buyer's own cash and living costs and sorts the brands into what fits now and what doesn't, saves stores to compare and analyzes buying an HVAC business in 42 metro areas. Lists every brand's fees, investment and sales. Plain white page with one yellow highlight; a franchise ROI or payback calculator.">
+<meta name="claude:search" content="A calculator for someone thinking of buying a franchise store. Pick one of 186 US franchise brands, enter one store's price, sales and costs, and see the yearly and daily sales it needs to break even, the cash left after the loan, how long the money takes to come back and the highest price worth paying. It also takes a buyer's own cash and living costs and sorts the brands into what fits now and what doesn't, saves stores to compare and analyzes buying an HVAC business in 42 metro areas, and has a data explorer that charts business types, brands and metro areas or a table the person loads. Lists every brand's fees, investment and sales. Plain white page with one yellow highlight; a franchise ROI or payback calculator.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -54,7 +54,7 @@ a{color:inherit}[hidden]{display:none!important}
 @media(max-width:900px){.abar{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:820px){.me{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.me .f span{min-height:0}.abar{grid-template-columns:minmax(0,1fr)}#aTbl tr.g{display:block;padding:0}#aTbl tr.g td{display:block;text-align:left}}
 @media(max-width:480px){.me{grid-template-columns:minmax(0,1fr)}}
 </style>
-<nav class="wrap"><div class="tabs"><a href="#store" id="tStore" aria-current="page">Check one store</a><a href="#afford" id="tAfford">What can I afford?</a><a href="#hvac" id="tHvac">HVAC business</a></div></nav>
+<nav class="wrap"><div class="tabs"><a href="#store" id="tStore" aria-current="page">Check one store</a><a href="#afford" id="tAfford">What can I afford?</a><a href="#hvac" id="tHvac">HVAC business</a><a href="#analyze" id="tAn">Analyze the data</a></div></nav>
 <div id="vAfford" class="wrap" hidden style="padding-top:26px;padding-bottom:50px">
   <h1 id="aHead">What can you afford now?</h1>
   <div class="me" id="me">
@@ -119,6 +119,47 @@ a{color:inherit}[hidden]{display:none!important}
     <li><b>Homes</b> means single-family homes lived in by their owners, the main customers for residential HVAC.</li>
     <li><b>Weather comes from one station</b> per metro, so inland and coastal parts can differ a lot.</li>
     <li>Pay: <a href="https://www.bls.gov/oes/tables.htm">BLS, May 2025</a>. Contractors: <a href="https://www.census.gov/programs-surveys/cbp.html">Census, 2023</a>. Homes: <a href="https://www.census.gov/programs-surveys/acs">Census, 2025</a>. Weather: <a href="https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals">NOAA, 1991 to 2020</a>. These don't change daily.</li></ul></div></div>
+</div>
+<style>
+.ask{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}.ask button{font-weight:600;font-size:15px;padding:6px 14px;background:var(--soft);border-color:transparent}
+.anc{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;padding-bottom:22px;border-bottom:1px solid var(--rule);margin-bottom:26px}.anc label{display:grid;gap:4px;font-size:14px;font-weight:600;align-content:start}
+#anHead{font-size:clamp(24px,3vw,34px);max-width:30ch;line-height:1.15}#anFind{padding-left:20px;margin:16px 0 24px;max-width:80ch}#anFind li{margin-bottom:7px}
+.anb>div{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 92px;gap:12px;align-items:center;padding:3px 0;font-size:15px}.anb .t{position:relative;height:16px}.anb i{position:absolute;top:0;height:100%;background:var(--slate);border-radius:0 4px 4px 0;min-width:1px}.anb i.n{border-radius:4px 0 0 4px}.anb u{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--ink)}.anb>div:hover{background:var(--soft)}
+.anb .hl i{background:var(--slab);outline:1px solid var(--ink)}.anb .hl span:first-child{font-weight:800}
+#anTip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:10px 12px;border-radius:6px;font-size:14px;max-width:310px;display:grid;gap:3px}#anTip span{display:flex;justify-content:space-between;gap:16px}
+#anTbl{font-size:15px}#anTbl th button{all:unset;cursor:pointer}#anTbl th button:focus-visible,#anMore:focus-visible{outline:3px solid var(--slate)}#anTbl th{vertical-align:bottom}#anTbl tr.hl td{background:var(--slab);color:#101418}#anTbl td:first-child{min-width:150px}
+#anMore{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-top:12px}
+#anPaste{width:100%;min-height:110px;font:14px/1.4 ui-monospace,monospace;color:inherit;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:10px}
+.anown{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;background:var(--soft);padding:18px;border-radius:6px;margin-bottom:26px}.anown label{display:grid;gap:6px;font-weight:600}
+@media(max-width:700px){.anc{grid-template-columns:repeat(2,minmax(0,1fr))}.ask{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px}.ask button{flex:none}.anown{grid-template-columns:minmax(0,1fr)}.anb>div{grid-template-columns:118px minmax(0,1fr) 72px;gap:8px;font-size:14px}}
+</style>
+<div id="vAn" class="wrap" hidden style="padding-top:26px;padding-bottom:50px">
+  <h2>Ask a question</h2>
+  <div class="ask" id="anAsk"></div>
+  <div class="anc">
+    <label>Data<select id="an-ds"></select></label>
+    <label id="an-pl">Place<select id="an-p"></select></label>
+    <label id="an-tl">Business type<select id="an-t"></select></label>
+    <label id="an-xl">Show<select id="an-x"></select></label>
+    <label id="an-yl">Compare with<select id="an-y"></select></label>
+    <label id="an-gl">Group<select id="an-g"></select></label>
+    <label id="an-dl">Order<select id="an-d"><option value="high">Highest first</option><option value="low">Lowest first</option></select></label>
+    <label id="an-fl">Highlight<input id="an-f" type="search" placeholder="Type a name" autocomplete="off"></label>
+  </div>
+  <div class="anown" id="anOwn" hidden>
+    <label>Open a CSV file<input id="anFile" type="file" accept=".csv,.tsv,.txt,text/csv"><span class="small mute" style="font-weight:400">From Excel, Google Sheets or your accounting app. The first row must hold the column names.</span></label>
+    <label>Or paste a table<textarea id="anPaste" placeholder="Copy the cells from your spreadsheet and paste them here"></textarea><span><button id="anUse" class="main">Use this table</button></span></label>
+    <p id="anErr" role="status" style="grid-column:1/-1;font-weight:600"></p>
+  </div>
+  <h1 id="anHead" aria-live="polite"></h1>
+  <div id="anOut">
+    <ul id="anFind"></ul>
+    <div id="anChart"></div><p id="anCap" class="small mute" style="margin-top:8px"></p>
+    <p id="anNote" class="note" style="margin:20px 0"></p>
+    <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:26px 0 8px"><h2>The numbers</h2><div class="btns" style="margin:0"><button id="anDown">Download CSV</button><button id="anCopy">Copy as CSV</button></div></div>
+    <div class="scroll"><table id="anTbl"></table></div><button id="anMore" hidden></button>
+  </div>
+  <div id="anTip" hidden></div>
 </div>
 <div id="vStore">
 <main class="wrap">
@@ -224,6 +265,7 @@ details summary::before{content:"+";width:1.2em}details[open] summary::before{co
 </section>
 
 <script src="calc.js"></script>
+<script src="analyze.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s), esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -472,9 +514,10 @@ function hvacView() {
   $('#hTbl tbody').innerHTML = [...HR].sort(by).map(y => `<tr class="${y.m.id === id ? 'on' : ''}">` + [`<button data-h="${y.m.id}">${esc(y.p.name)}</button>`, chip(y.hired.q.level), mktChip(y.level), big(y.r.profit), big(y.hired.r.profit), '$' + y.m.pay.toFixed(2), y.m.firms.toLocaleString(), Math.round(y.per).toLocaleString(), y.need.toLocaleString()].map((c, j) => `<td data-l="${H[j]}" class="${j > 2 ? 'r num' : ''} ${j === 4 && y.hired.r.profit < 0 ? 'neg' : ''}">${c}</td>`).join('') + '</tr>').join('');
 }
 function view() {
-  const hv = location.hash === '#hvac', a = location.hash === '#afford'; $('#vAfford').hidden = !a; $('#vHvac').hidden = !hv; $('#vStore').hidden = a || hv; $('.all').hidden = hv;
-  for (const [t, on] of [['#tAfford', a], ['#tHvac', hv], ['#tStore', !a && !hv]]) on ? $(t).setAttribute('aria-current', 'page') : $(t).removeAttribute('aria-current');
-  if (hv) hvacView(); else if (a) affordView(); else if (last) chart(...last);
+  const an = location.hash === '#analyze', hv = location.hash === '#hvac', a = location.hash === '#afford'; $('#vAfford').hidden = !a; $('#vHvac').hidden = !hv; $('#vAn').hidden = !an; $('#vStore').hidden = a || hv || an; $('.all').hidden = hv || an;
+  for (const [t, on] of [['#tAfford', a], ['#tHvac', hv], ['#tAn', an], ['#tStore', !a && !hv && !an]]) on ? $(t).setAttribute('aria-current', 'page') : $(t).removeAttribute('aria-current');
+  if (an) Analyze.start({ D, HV, esc, big, defaults, placeOf, storeN, the: id => placeOf(id).id === 'US' ? 'the U.S.' : inPlace(placeOf(id)).slice(4), keep: c => { st.an = { ...c }; keep(); } }, { ...(placeOf(st.place).id.length === 5 ? { place: st.place } : {}), ...st.an });
+  else if (hv) hvacView(); else if (a) affordView(); else if (last) chart(...last);
 }
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
 function load1(n) { st.brand = n; st.mine = {}; $('#brand').value = n; buildFields(); draw(); keep(); }
