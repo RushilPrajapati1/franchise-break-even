@@ -3,6 +3,7 @@ name: Update US stores
 on:
   schedule:
     - cron: "23 12 * * *" # every day, 12:23 UTC (early morning in California)
+    - cron: "41 18 * * *" # again at 18:41 UTC, because GitHub sometimes skips a scheduled run
   workflow_dispatch: # adds a "Run workflow" button
 
 permissions:

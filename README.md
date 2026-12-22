@@ -38,9 +38,18 @@ Figures you type in are never adjusted.
 - `data/raw/places.psv`: pay from BLS OEWS May 2025 (mean hourly, one job type per kind of business; the U.S. row is an employment-weighted average of the states), price levels from BEA regional price parities 2025
 - `data/raw/min_wage_2027.psv`: state minimum wages on 2027-01-01, from nextep.com; shown for information only
 
+## HVAC business analysis (metro areas only)
+
+The "HVAC business" tab places a typical independent HVAC company in each of 42 metro areas and rates the deal and the market. It is separate from the franchise list.
+
+- `data/hvac_model.json`: median sales, earnings and price of 562 HVAC sales reported on [BizBuySell](https://www.bizbuysell.com/learning-center/valuation-benchmarks/hvac/), plus our cost split (a judgment call that adds up to those earnings).
+- `data/raw/hvac_metros.psv`: technician pay (BLS 49-9021, May 2025), contractors and employees (Census County Business Patterns 2023, NAICS 238220, which includes plumbers), owner-occupied single-family homes and median year built (Census ACS 2025, tables B25032 and B25035), heating and cooling degree days (NOAA 1991-2020 normals, one station per metro).
+- Deal rating: the same four checks as franchises. Market rating: average percentile of homes per contractor and degree days; top third strong, bottom third weak.
+- These figures come out once a year, so the daily job doesn't touch them.
+
 ## US stores, updated daily
 
-`.github/workflows/update-stores.yml` runs every day at 12:23 UTC (or from the Actions tab, "Run workflow"). It runs `scripts/update_stores.py`, saves changes to this repo, and Vercel then redeploys the site.
+`.github/workflows/update-stores.yml` runs every day at 12:23 UTC, with a backup run at 18:41 (or from the Actions tab, "Run workflow"). It runs `scripts/update_stores.py`, saves changes to this repo, and Vercel then redeploys the site.
 
 - Source: [All The Places](https://alltheplaces.xyz) (CC0), which reads each chain's own store finder about once a week, so most days nothing changes.
 - `data/store_sources.json` maps 103 brands to crawlers. The other 83 have no US crawler.

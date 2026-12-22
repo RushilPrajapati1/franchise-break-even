@@ -69,6 +69,12 @@ def main():
         f.write('{"updated":"2026-12-21","categories":' + json.dumps(cats) + ',\n"places":[\n' +
                 ",\n".join(json.dumps(p, ensure_ascii=False) for p in places) + '\n],\n"brands":[\n' +
                 ",\n".join(json.dumps(b, ensure_ascii=False) for b in out) + "\n]}\n")
+    with open(os.path.join(ROOT, "data", "hvac_model.json"), encoding="utf-8") as f:
+        model = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+    metros = [{k: v if k == "id" else num(v) for k, v in r.items()} for r in rows("hvac_metros.psv")]
+    assert {m["id"] for m in metros} == {p["id"] for p in places if len(p["id"]) == 5 or p["id"] == "US"}
+    with open(os.path.join(ROOT, "app", "data", "hvac.json"), "w", encoding="utf-8") as f:
+        f.write('{"model":' + json.dumps(model) + ',\n"metros":[\n' + ",\n".join(json.dumps(m) for m in metros) + "\n]}\n")
     print(len(out), "brands;", sum(1 for b in out if b["sales"]), "with sales;", {k: (sum(b["cat"] == k for b in out), c["medianSales"]) for k, c in cats.items()})
 
 

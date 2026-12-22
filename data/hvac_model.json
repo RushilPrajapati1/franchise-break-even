@@ -1,0 +1,6 @@
+{
+  "_about": "A typical independent HVAC business that gets sold. Sales, earnings and price are medians of 562 sales reported on BizBuySell. The cost split is a judgment call, set so that it adds up to those earnings and stays inside the gross margins ACCA reports (36% on installs, 43% on service).",
+  "sales": 1482016, "earnings": 304309, "price": 750000, "sold": 562,
+  "cogs": 35, "labor": 28, "varo": 5, "rent": 2, "other": 9.5,
+  "manager": 100000
+}
