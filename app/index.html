@@ -70,8 +70,9 @@ a{color:inherit}[hidden]{display:none!important}
     <div class="abar"><select id="a-place" aria-label="Where"></select><select id="a-mode" aria-label="Buy or open"><option value="buy">Buying an existing store</option><option value="new">Opening a new store</option></select>
       <select id="a-cat" aria-label="Type"></select>
       <select id="a-sort" aria-label="Sort"><option value="rate">Best rating first</option><option value="left">Most left after your pay</option><option value="cash">Least cash needed</option><option value="pay">Earns its cost back fastest</option></select></div>
+    <label id="aHaveL" class="small" style="display:flex;gap:10px;align-items:center;min-height:44px;margin-bottom:8px"><input id="aHave" type="checkbox" style="width:20px;min-height:20px;height:20px"> <span></span></label>
     <p class="note" id="aNote"></p>
-    <table class="stack" id="aTbl"><thead><tr><th>Brand</th><th>Rating</th><th>Type</th><th class="r">Total cost</th><th class="r">Your cash</th><th class="r">Left a year</th><th class="r">Earns back cost</th><th>Why</th></tr></thead><tbody></tbody></table>
+    <table class="stack" id="aTbl"><thead><tr><th>Brand</th><th>Rating</th><th>Type</th><th class="r">Total cost</th><th class="r">Your cash</th><th class="r">Left a year</th><th class="r">Earns back cost</th><th class="r">Stores there</th><th>Why</th></tr></thead><tbody></tbody></table>
     <p class="small mute" style="margin-top:16px;max-width:80ch">“Fits” means your cash covers the share you chose, the store pays you what you need, and it still earns 1.25 times its loan payments, a cushion lenders commonly want. It is not a loan approval: credit history, experience and collateral count too. Many brands also set minimum cash and net worth for buyers, which this data doesn't include, so ask before you spend money on a deal.</p>
   </div>
 </div>
@@ -120,11 +121,22 @@ details summary::before{content:"+";width:1.2em}details[open] summary::before{co
   </section>
 </div>
 
+<style>.stq{display:grid;grid-template-columns:minmax(0,420px);margin:14px 0}#stTbl td button,#stMore{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}#stTbl td button:focus-visible,#stMore:focus-visible{outline:3px solid var(--slate)}#stNew{padding-left:20px;margin:8px 0 0}#stNew li{margin-bottom:4px}</style>
+<div class="wrap" id="stBox" hidden style="padding-bottom:44px">
+  <h2 id="stH"></h2>
+  <p id="stP" style="margin:10px 0 0;max-width:80ch"></p>
+  <div class="stq"><input id="stQ" type="search" placeholder="Search by street, city or ZIP" aria-label="Search stores"></div>
+  <table class="stack" id="stTbl"><thead><tr><th>Address</th><th>City</th><th>Map</th><th></th></tr></thead><tbody></tbody></table>
+  <p style="margin-top:12px"><button id="stMore" hidden></button></p>
+  <div id="stCh" hidden style="margin-top:20px"><h3>Recently added or removed</h3><ul id="stNew"></ul></div>
+  <p class="small mute" style="margin-top:12px;max-width:80ch">These stores are open, not for sale. Locations come from the brand's own store finder, collected by <a href="https://alltheplaces.xyz">All The Places</a>.</p>
+</div>
+
 <style>#locTbl td button{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}#locTbl td button:focus-visible{outline:3px solid var(--slate)}#locTbl tr.on td{background:var(--soft)}#locTbl tr.on td:first-child{box-shadow:inset 5px 0 var(--slab);padding-left:14px}</style>
 <div class="wrap" style="padding-bottom:44px">
   <h2 id="locH">Location</h2>
   <p id="locP" style="margin:10px 0;max-width:80ch"></p><p id="locL" style="margin:0 0 14px"></p>
-  <table class="stack" id="locTbl"><thead><tr><th>Place</th><th>Rating</th><th class="r">Break-even sales</th><th class="r">Expected sales</th><th class="r">Left a year</th><th class="r">Local pay, an hour</th></tr></thead><tbody></tbody></table>
+  <table class="stack" id="locTbl"><thead><tr><th>Place</th><th>Rating</th><th class="r">Break-even sales</th><th class="r">Expected sales</th><th class="r">Left a year</th><th class="r">Local pay, an hour</th><th class="r">Its stores</th></tr></thead><tbody></tbody></table>
   <p class="small mute" style="margin-top:12px;max-width:80ch">This table uses the brand's starting figures in every place, not the ones you typed. It shows how local wages, rent and prices move the math. It can't see the street, the competition or how popular the brand is there.</p>
 </div>
 
@@ -164,7 +176,7 @@ details summary::before{content:"+";width:1.2em}details[open] summary::before{co
     <li><b>Labor and goods:</b> use the store's own profit and loss statement. Our starting costs are typical shares, not this brand's.</li>
     <li><b>Repairs:</b> ask the franchisor which remodels come due on transfer.</li>
     <li><b>Fees:</b> check the brand's current disclosure document. Some brands charge an existing store different rates from a new one.</li></ul>
-    <p class="small mute" style="margin-top:14px">Brand figures come from franchise disclosure documents as compiled by <a href="https://franchisecostsheet.com/en/">Franchise Cost Sheet</a> (80 brands) and <a href="https://franchisevs.com/">FranchiseVS</a> (106 brands), read December 21, 2026. A few sales figures are press estimates and say so. Estimates for planning, not financial advice, and not affiliated with any brand.</p></div>
+    <p class="small mute" style="margin-top:14px">Brand figures come from franchise disclosure documents as compiled by <a href="https://franchisecostsheet.com/en/">Franchise Cost Sheet</a> (80 brands) and <a href="https://franchisevs.com/">FranchiseVS</a> (106 brands), read December 21, 2026. A few sales figures are press estimates and say so. Store locations come from All The Places (public domain) and are checked every day. Estimates for planning, not financial advice, and not affiliated with any brand.</p></div>
 </section>
 
 <script src="calc.js"></script>
@@ -265,6 +277,7 @@ function draw() {
   const at = m => { const s = v.sales * m, lf = v.labor * v.laborFixed / 100; return Calc.run({ ...v, sales: s, labor: v.labor - lf, laborFixed: 0, other: v.other + r.laborFixed }); };
   $('#sens tbody').innerHTML = [.8, .9, 1, 1.1, 1.2].map(m => { const q = at(m); return `<tr ${m === 1 ? 'style="font-weight:700"' : ''}><td>${m === 1 ? 'As entered' : (m > 1 ? '+' : '−') + Math.round(Math.abs(m - 1) * 100) + '%'}</td><td class="r num">${big(v.sales * m)}</td><td class="r num ${q.profit < 0 ? 'neg' : ''}">${big(q.profit)}</td><td class="r">${yrs(q.payback)}</td></tr>`; }).join('');
   chart(r, v); compare(); location2(b, v);
+  if (stKey !== st.brand + st.place) { stKey = st.brand + st.place; stAll = false; $('#stQ').value = ''; stores(); }
 }
 function location2(b, v) {
   const us = D.places[0], p = placeOf(st.place), job = JOB[b.cat] || 'fast', L = factors(b, p), vs = x => Math.abs(x - 1) < .015 ? 'about the U.S. average' : `${Math.round(Math.abs(x - 1) * 100)}% ${x > 1 ? 'above' : 'below'} the U.S. average`;
@@ -277,11 +290,29 @@ function location2(b, v) {
     `${JOBNAME[job]} earn $${p[job].toFixed(2)} an hour on average, ${vs(L.wage)}. Prices are ${vs(L.price)} and housing rents are ${vs(p.rent / us.rent)}. ${p.st === 'DC' ? 'D.C.' : D.places.find(q => q.st === p.st && q.id.length === 2).name}'s minimum wage is $${p.min.toFixed(2)} from January 1, 2027; some cities set a higher one.`;
   const S = D.places.find(q => q.st === p.st && q.id.length === 2), bay = ['41860', '41940'].includes(p.id);
   $('#locL').innerHTML = p.id === 'US' ? '' : `<a href="https://www.bizbuysell.com/${bay ? 'california/san-francisco-bay-area' : S.name.toLowerCase().replace(/ /g, '-')}-established-businesses-for-sale/" target="_blank" rel="noopener">See businesses for sale in ${bay ? 'the Bay Area' : S.id === '11' ? 'D.C.' : esc(S.name)} on BizBuySell</a>`;
-  const H = ['Place', 'Rating', 'Break-even sales', 'Expected sales', 'Left a year', 'Local pay, an hour'];
-  $('#locTbl tbody').innerHTML = rows.map(({ q, x, r, l }) => `<tr class="${q.id === p.id ? 'on' : ''}">` + [`<button data-p="${q.id}">${q.id === 'US' ? 'U.S. average' : esc(q.name)}</button>${q.id.length === 2 && q.id !== 'US' ? ' <span class="mute small">statewide</span>' : ''}`, chip(l), isFinite(r.be) ? big(r.be) : 'none', big(x.sales), big(r.profit), '$' + q[job].toFixed(2)].map((c, j) => `<td data-l="${H[j]}" class="${j > 1 ? 'r num' : ''} ${j === 4 && r.profit < 0 ? 'neg' : ''}">${c}</td>`).join('') + '</tr>').join('');
+  const H = ['Place', 'Rating', 'Break-even sales', 'Expected sales', 'Left a year', 'Local pay, an hour', 'Its stores'];
+  $('#locTbl tbody').innerHTML = rows.map(({ q, x, r, l }) => `<tr class="${q.id === p.id ? 'on' : ''}">` + [`<button data-p="${q.id}">${q.id === 'US' ? 'U.S. average' : esc(q.name)}</button>${q.id.length === 2 && q.id !== 'US' ? ' <span class="mute small">statewide</span>' : ''}`, chip(l), isFinite(r.be) ? big(r.be) : 'none', big(x.sales), big(r.profit), '$' + q[job].toFixed(2), storeN(b.name, q) == null ? 'no list' : storeN(b.name, q).toLocaleString()].map((c, j) => `<td data-l="${H[j]}" class="${j > 1 ? 'r num' : ''} ${j === 4 && r.profit < 0 ? 'neg' : ''}">${c}</td>`).join('') + '</tr>').join('');
+}
+let SI = { brands: {} }, SB = {}, stAll = false;
+const storeN = (name, p) => { const x = SI.brands[name]; return !x ? null : p.id === 'US' ? x.us : x.in[p.id.length === 2 ? p.st : p.id] || 0; };
+const day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+async function stores() {
+  const name = st.brand, x = SI.brands[name], p = placeOf(st.place); $('#stBox').hidden = !SI.checked || name === CUSTOM; if ($('#stBox').hidden) return;
+  if (!x) { $('#stH').textContent = `No store list for ${name}`; $('#stP').textContent = 'Our source doesn\'t have a complete list for this brand right now. The daily update adds it if one appears.'; $('#stQ').hidden = $('#stTbl').hidden = true; $('#stMore').hidden = $('#stCh').hidden = true; return; }
+  const n = storeN(name, p), S = D.places.find(q => q.st === p.st && q.id.length === 2);
+  $('#stH').textContent = `${n.toLocaleString()} ${name} ${n === 1 ? 'store' : 'stores'}${p.id === 'US' ? ' in the U.S.' : inPlace(p)}`;
+  $('#stP').textContent = `${p.id === 'US' ? '' : `${p.id.length > 2 && S ? `${(x.in[p.st] || 0).toLocaleString()} in all of ${S.name}, ` : ''}${x.us.toLocaleString()} across the U.S. `}List read ${day(x.asof)}, last checked ${day(SI.checked)}.${x.partial ? ` It looks incomplete: the brand's disclosure document counts about ${x.partial.toLocaleString()} units.` : ''}`;
+  $('#stQ').hidden = $('#stTbl').hidden = false;
+  if (!SB[name]) { $('#stTbl tbody').innerHTML = '<tr><td colspan="4">Loading…</td></tr>'; try { const r = await fetch('data/stores/' + x.file); if (!r.ok) throw 0; SB[name] = await r.json(); } catch { $('#stTbl tbody').innerHTML = '<tr><td colspan="4">The list didn\'t load. Reload the page to try again.</td></tr>'; return; } if (st.brand !== name) return; }
+  const here = r => p.id === 'US' || (p.id.length === 2 ? r[5] === p.st : r[7] === p.id), q = $('#stQ').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const L = SB[name].stores.filter(r => here(r) && q.every(w => `${r[3]} ${r[4]} ${r[5]} ${r[6]}`.toLowerCase().includes(w))), cap = stAll ? 500 : 10;
+  $('#stTbl tbody').innerHTML = L.slice(0, cap).map(r => `<tr><td>${esc(r[3] || 'Address not listed')}</td><td data-l="City">${esc([r[4], r[5]].filter(Boolean).join(', '))} ${esc(r[6])}</td><td data-l="Map"><a href="https://www.google.com/maps/search/?api=1&query=${r[1]},${r[2]}" target="_blank" rel="noopener">Open map</a></td><td data-l=""><button data-s="${esc(r[0])}">Check this store</button></td></tr>`).join('') || `<tr><td colspan="4">${q.length ? 'No store matches that search here.' : 'No open stores listed here.'}</td></tr>`;
+  $('#stMore').hidden = L.length <= cap || stAll; $('#stMore').textContent = `Show ${L.length > 500 ? 'the first 500' : 'all ' + L.length.toLocaleString()}`;
+  const ch = SB[name].changes.filter(c => p.id === 'US' || (p.id.length === 2 ? c[4] === p.st : c[6] === p.id)).slice(0, 12);
+  $('#stCh').hidden = !ch.length; $('#stNew').innerHTML = ch.map(c => `<li>${c[1] === 'opened' ? 'Added' : 'Removed'} ${day(c[0])}: ${esc([c[2], c[3], c[4]].filter(Boolean).join(', '))}</li>`).join('');
 }
 function setPlace(id) { st.place = id; $('#place').value = $('#a-place').value = id; buildFields(); draw(); if (!$('#vAfford').hidden) affordView(); keep(); }
-let last;
+let last, stKey = '';
 function chart(r, v) {
   last = [r, v]; const el = $('#chart'), W = el.clientWidth, H = 250; if (!W) return;
   const n = Math.min(30, Math.max(10, Math.ceil((r.payback ?? 12) + 3))), y = r.years.slice(0, n + 1), lo = Math.min(0, ...y), hi = Math.max(0, ...y), sp = hi - lo || 1;
@@ -318,9 +349,10 @@ function affordView() {
   const m = mine(), has = (st.me.cash || 0) + (st.me.other || 0) > 0; $('#m-reserve').placeholder = m.reserve.toLocaleString('en-US');
   $('#aOut').hidden = !has;
   if (!has) { $('#aHead').textContent = 'What can you afford now?'; $('#aSub').textContent = 'Enter your cash to check it against every brand. Your numbers stay in this browser.'; return; }
+  $('#aHaveL span').textContent = `Only brands with stores ${st.place === 'US' ? 'we can list' : inPlace(placeOf(st.place)).slice(1)}`;
   const top = Math.min(m.deal * 100 / m.down, m.deal + Calc.MAX_LOAN), mode = st.aMode, c = $('#a-cat').value;
   $('#aHead').innerHTML = m.deal > 0 ? `Your cash can reach a store costing up to <mark>${big(top)}</mark>` : 'Your safety savings use up all your cash';
-  const all = D.brands.filter(b => (!c || b.cat === c) && b.name !== 'Chick-fil-A').map(b => {
+  const all = D.brands.filter(b => (!c || b.cat === c) && b.name !== 'Chick-fil-A' && (!$('#aHave').checked || storeN(b.name, placeOf(st.place)) > 0)).map(b => {
     const v = { ...defaults(b, mode, {}), down: m.down }, a = Calc.afford(v, m), mid = (b.lo + b.hi) / 2;
     let why = { fits: `Earns ${a.cover === Infinity ? 'enough with no loan' : a.cover.toFixed(1) + '× its loan payments'}`, tight: 'Works at 10% down, not at your share', weak: a.r.profit < 0 ? `Short ${big(-a.r.profit)} a year after your pay` : `Only ${a.cover.toFixed(1)}× its loan payments`, short: `Need ${big(a.gap)} more cash` }[a.status];
     if (a.status !== 'short') {
@@ -335,9 +367,9 @@ function affordView() {
   $('#aSub').textContent = `${big(m.deal)} for the deal after keeping ${big(Math.min(m.reserve, st.me.cash || 0))} safe, with a loan for the rest.${m.need ? ` The store must also pay you ${big(m.need)} a year.` : ''} ${n('fits') || 'None'} of ${all.length} brands ${n('fits') === 1 ? 'fits' : 'fit'} now${n('tight') ? `, ${n('tight')} would with 10% down` : ''}.`;
   $('#aNote').textContent = mode === 'buy' ? 'Prices here are our guess: 3 times the yearly cash an average store of that brand would make at typical costs. That makes brands look alike, so use this to see which sizes you can reach, then click a brand and enter the real asking price.' : 'Uses the middle of each brand\'s disclosed cost to open, first-year sales at 80% of the brand average, and typical costs for its type.';
   $('#aNote').textContent += ' The rating judges the store itself; the groups show whether your cash is enough.';
-  $('#aNote').textContent += st.place === 'US' ? ' Pick a place above to use its wages, rent and prices.' : ` Wages, rent and prices are for ${inPlace(placeOf(st.place)).slice(4)}. We don't know which brands have stores there or accept new buyers, so check with the brand.`;
+  $('#aNote').textContent += st.place === 'US' ? ' Pick a place above to use its wages, rent and prices.' : ` Wages, rent and prices are for ${inPlace(placeOf(st.place)).slice(4)}. “Stores there” counts the brand's open stores in that place; we have lists for ${Object.keys(SI.brands).length} of ${D.brands.length} brands. We don't know who accepts new buyers.`;
   $('#aTbl tbody').innerHTML = Object.entries(GROUPS).map(([k, [h, d]]) => { const L = all.filter(x => x.status === k).sort(k === 'short' && $('#a-sort').value !== 'rate' ? (x, y) => x.gap - y.gap : by); if (!L.length) return '';
-    return `<tr class="g"><td colspan="8">${h} (${L.length}) <span class="mute small">${d}</span></td></tr>` + L.map(x => `<tr><td><button data-a="${esc(x.b.name)}">${esc(x.b.name)}</button></td><td data-l="Rating">${chip(x.rate)}</td><td data-l="Type">${esc(D.categories[x.b.cat].label)}</td><td data-l="Total cost" class="r num">${big(x.r.project)}</td><td data-l="Your cash" class="r num">${big(x.r.cashIn)}</td><td data-l="Left a year" class="r num ${x.r.profit < 0 ? 'neg' : ''}">${k === 'check' ? 'unknown' : big(x.r.profit)}</td><td data-l="Earns back cost" class="r">${k === 'check' ? 'unknown' : yrs(x.fp)}</td><td data-l="Why" class="small">${esc(x.why)}</td></tr>`).join(''); }).join('');
+    return `<tr class="g"><td colspan="9">${h} (${L.length}) <span class="mute small">${d}</span></td></tr>` + L.map(x => `<tr><td><button data-a="${esc(x.b.name)}">${esc(x.b.name)}</button></td><td data-l="Rating">${chip(x.rate)}</td><td data-l="Type">${esc(D.categories[x.b.cat].label)}</td><td data-l="Total cost" class="r num">${big(x.r.project)}</td><td data-l="Your cash" class="r num">${big(x.r.cashIn)}</td><td data-l="Left a year" class="r num ${x.r.profit < 0 ? 'neg' : ''}">${k === 'check' ? 'unknown' : big(x.r.profit)}</td><td data-l="Earns back cost" class="r">${k === 'check' ? 'unknown' : yrs(x.fp)}</td><td data-l="Stores there" class="r num">${storeN(x.b.name, placeOf(st.place)) == null ? '<span class="mute">no list</span>' : storeN(x.b.name, placeOf(st.place)).toLocaleString()}</td><td data-l="Why" class="small">${esc(x.why)}</td></tr>`).join(''); }).join('');
 }
 function view() {
   const a = location.hash === '#afford'; $('#vAfford').hidden = !a; $('#vStore').hidden = a;
@@ -355,7 +387,11 @@ async function start(saved) {
   try { const r = await fetch('data/franchises.json'); if (!r.ok) throw 0; D = await r.json(); }
   catch { $('#head').textContent = 'Could not load the brand list'; $('#sub').textContent = 'Serve the app folder instead of opening the file directly (see the README).'; return; }
   if (st.brand !== CUSTOM && !D.brands.some(b => b.name === st.brand)) { st.brand = 'Popeyes'; st.mine = {}; }
+  try { const r = await fetch('data/stores/index.json'); if (r.ok) SI = await r.json(); } catch {}
   st.place = placeOf(st.place).id;
+  $('#stQ').oninput = stores; $('#stMore').onclick = () => { stAll = true; stores(); }; $('#aHave').onchange = affordView;
+  $('#stTbl').onclick = e => { const i = e.target.dataset.s, r = i && SB[st.brand].stores.find(x => x[0] === i); if (!r) return;
+    st.label = [r[3], r[4]].filter(Boolean).join(', '); $('#label').value = st.label; setPlace(r[7] || D.places.find(q => q.st === r[5] && q.id.length === 2).id); scrollTo({ top: 0, behavior: 'smooth' }); };
   const byName = (a, b) => a.name.localeCompare(b.name), opt = p => `<option value="${p.id}">${esc(p.name)}${p.id.length > 2 ? ', ' + p.st : ''}</option>`;
   $('#place').innerHTML = $('#a-place').innerHTML = `<option value="US">Anywhere in the U.S.</option><optgroup label="Metro areas">${D.places.filter(p => p.id.length > 2).sort(byName).map(opt).join('')}</optgroup><optgroup label="States">${D.places.filter(p => p.id.length === 2 && p.id !== 'US').sort(byName).map(opt).join('')}</optgroup>`;
   $('#place').value = $('#a-place').value = st.place; $('#place').onchange = $('#a-place').onchange = e => setPlace(e.target.value);

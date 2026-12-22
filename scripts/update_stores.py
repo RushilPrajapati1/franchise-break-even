@@ -8,7 +8,7 @@ a brand whose source file hasn't changed is skipped.
   python3 scripts/update_stores.py                 all brands
   python3 scripts/update_stores.py --only Popeyes  one brand
 """
-import argparse, collections, datetime, json, math, os, re, sys, time, urllib.error, urllib.request
+import argparse, collections, datetime, json, math, os, re, sys, time, urllib.error, urllib.request, zoneinfo
 
 from shapely import STRtree
 from shapely.geometry import Point, shape
@@ -206,7 +206,7 @@ def main():
     areas = Areas(os.path.join(ROOT, "data", "areas.geojson"))
     ix_path = os.path.join(OUT, "index.json")
     brands = load(ix_path, {}).get("brands", {})
-    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    today = datetime.datetime.now(zoneinfo.ZoneInfo("America/Los_Angeles")).date().isoformat()
     failed = []
     for name, src in sources.items():
         if a.only and name != a.only:
@@ -223,6 +223,8 @@ def main():
     with open(ix_path, "w", encoding="utf-8") as f:
         f.write(json.dumps({"checked": today, "source": "https://alltheplaces.xyz"})[:-1] + ',"brands":{\n' +
                 ",\n".join(json.dumps(k, ensure_ascii=False) + ":" + json.dumps(v, separators=(",", ":")) for k, v in brands.items()) + "\n}}\n")
+    for f in set(os.listdir(OUT)) - {b["file"] for b in brands.values()} - {"index.json"}:
+        os.remove(os.path.join(OUT, f))
     print(f"{len(brands)} brands, {sum(b['us'] for b in brands.values())} stores; {len(failed)} failed: {', '.join(failed)}")
     # one broken brand keeps its old list; if a third fail, something bigger is wrong, so make the job show red
     sys.exit(1 if not a.only and len(failed) > len(sources) / 3 else 0)

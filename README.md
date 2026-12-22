@@ -33,10 +33,23 @@ Your numbers are kept in the browser only. The brand data is a snapshot, not a l
 `local()` in calc.js turns a place's wages, prices and rents into multipliers on the starting figures: 51 states (with D.C.) and 42 metro areas.
 Sales x local prices; goods share x goods prices / local prices; labor share x local pay / local prices; rent x half of the housing-rent gap.
 Counting half of the rent gap is a judgment call, because the data is housing rent, not store rent. New-store opening costs are not adjusted.
-Which brands operate in a place is not known. Figures you type in are never adjusted.
+Figures you type in are never adjusted.
 
 - `data/raw/places.psv`: pay from BLS OEWS May 2025 (mean hourly, one job type per kind of business; the U.S. row is an employment-weighted average of the states), price levels from BEA regional price parities 2025
 - `data/raw/min_wage_2027.psv`: state minimum wages on 2027-01-01, from nextep.com; shown for information only
+
+## US stores, updated daily
+
+`.github/workflows/update-stores.yml` runs every day at 12:23 UTC (or from the Actions tab, "Run workflow"). It runs `scripts/update_stores.py`, saves changes to this repo, and Vercel then redeploys the site.
+
+- Source: [All The Places](https://alltheplaces.xyz) (CC0), which reads each chain's own store finder about once a week, so most days nothing changes.
+- `data/store_sources.json` maps 103 brands to crawlers. The other 83 have no US crawler.
+- Output: `app/data/stores/<brand>.json` and `index.json` (counts by state and metro area).
+- Incomplete crawls: under 75% of the brand's own unit count, the job looks through the last 100 days for a better crawl; still under 75% is marked partial; under 40% is not published.
+- A list that suddenly loses over 20% of its stores is held for up to four weeks.
+- "Added" and "removed" mean a store appeared in or left the brand's store finder. Large jumps are treated as a source change and not logged.
+
+Run it yourself: `pip install -r scripts/requirements.txt && python3 scripts/update_stores.py --only Popeyes`
 
 ## Ratings
 
