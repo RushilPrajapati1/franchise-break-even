@@ -1,5 +1,7 @@
 # Franchise break-even calculator
 
+**Live: https://franchise-break-even.vercel.app**
+
 Pick one of 186 US franchise brands, type in one store's price, sales and costs, and see the sales it needs to break even, the cash left after the loan, how long the purchase takes to earn back, and the highest price it can earn back by your target year. It also covers opening a new store, and you can save stores to compare.
 
 ## Run it
