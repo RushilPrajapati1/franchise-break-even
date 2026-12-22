@@ -40,7 +40,7 @@ Figures you type in are never adjusted.
 
 ## HVAC business analysis (metro areas only)
 
-The "HVAC business" tab places a typical independent HVAC company in each of 42 metro areas and rates the deal and the market. It is separate from the franchise list.
+Choose "HVAC business" in the Franchise list on the "Check one store" tab. It places a typical independent HVAC company in each of 42 metro areas and rates the deal and the market. It is separate from the franchise list.
 
 - `data/hvac_model.json`: median sales, earnings and price of 562 HVAC sales reported on [BizBuySell](https://www.bizbuysell.com/learning-center/valuation-benchmarks/hvac/), plus our cost split (a judgment call that adds up to those earnings).
 - `data/raw/hvac_metros.psv`: technician pay (BLS 49-9021, May 2025), contractors and employees (Census County Business Patterns 2023, NAICS 238220, which includes plumbers), owner-occupied single-family homes and median year built (Census ACS 2025, tables B25032 and B25035), heating and cooling degree days (NOAA 1991-2020 normals, one station per metro).
@@ -49,7 +49,7 @@ The "HVAC business" tab places a typical independent HVAC company in each of 42 
 
 ## Analyze the data
 
-The "Analyze the data" tab (`app/analyze.js`) charts any measure, or one against another, and writes out the main findings: highest, lowest, middle value, correlation and outliers. Tables sort, and download as CSV.
+Every page ends with "How we got these numbers": the working for what is on screen, a source for each figure, and links into the data explorer (`app/analyze.js`), which charts any measure, or one against another, and writes out the main findings: highest, lowest, middle value, correlation and outliers. Tables sort, and download as CSV.
 
 - Business types: `app/data/business_types.json`, 38 kinds of firms in 42 metro areas. Built by `scripts/build_business_types.py` from Census County Business Patterns 2023 and ACS 2025 households; the GitHub job runs it only if the file is missing.
 - Franchise brands and metro areas: the same data as the rest of the app.

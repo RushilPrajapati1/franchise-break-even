@@ -131,10 +131,11 @@ const Analyze = (() => {
     table(ms); A.keep(cur);
   }
 
-  function start(app, saved) {
-    if (A) { A = app; draw(); return; }
+  const jump = p => { if (!p) return; Object.assign(cur, { y: '', g: '', find: '' }, p); if (SETS[cur.ds]?.place === 'metro' && cur.place.length !== 5) cur.place = '41940'; $('#an-f').value = cur.find; sortBy = null; showAll = false; };
+  function start(app, saved, preset) {
+    if (A) { A = app; jump(preset); if (SETS[cur.ds]) draw(); return; }
     A = app; cur = { ds: 'types', place: '41940', type: '624120', x: 'vs', y: '', g: '', dir: 'low', find: '', ...saved, find: '' };
-    if (cur.ds === 'own' || !SETS[cur.ds]) cur.ds = 'types';
+    if (cur.ds === 'own' || !SETS[cur.ds]) cur.ds = 'types'; jump(preset);
     fetch('data/business_types.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { BT = d; }).catch(() => { delete SETS.types; delete SETS.across; if (!SETS[cur.ds]) cur.ds = 'brands'; }).finally(() => {
       const ask = ASK.filter(a => SETS[a[1].ds]);
       $('#anAsk').innerHTML = ask.map(([l], i) => `<button data-q="${i}">${l}</button>`).join('');

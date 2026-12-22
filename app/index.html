@@ -54,7 +54,7 @@ a{color:inherit}[hidden]{display:none!important}
 @media(max-width:900px){.abar{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:820px){.me{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.me .f span{min-height:0}.abar{grid-template-columns:minmax(0,1fr)}#aTbl tr.g{display:block;padding:0}#aTbl tr.g td{display:block;text-align:left}}
 @media(max-width:480px){.me{grid-template-columns:minmax(0,1fr)}}
 </style>
-<nav class="wrap"><div class="tabs"><a href="#store" id="tStore" aria-current="page">Check one store</a><a href="#afford" id="tAfford">What can I afford?</a><a href="#hvac" id="tHvac">HVAC business</a><a href="#analyze" id="tAn">Analyze the data</a></div></nav>
+<nav class="wrap"><div class="tabs"><a href="#store" id="tStore" aria-current="page">Check one store</a><a href="#afford" id="tAfford">What can I afford?</a></div></nav>
 <div id="vAfford" class="wrap" hidden style="padding-top:26px;padding-bottom:50px">
   <h1 id="aHead">What can you afford now?</h1>
   <div class="me" id="me">
@@ -72,26 +72,28 @@ a{color:inherit}[hidden]{display:none!important}
       <select id="a-sort" aria-label="Sort"><option value="rate">Best rating first</option><option value="left">Most left after your pay</option><option value="cash">Least cash needed</option><option value="pay">Earns its cost back fastest</option></select></div>
     <label id="aHaveL" class="small" style="display:flex;gap:10px;align-items:center;min-height:44px;margin-bottom:8px"><input id="aHave" type="checkbox" style="width:20px;min-height:20px;height:20px"> <span></span></label>
     <p class="note" id="aNote"></p>
+    <p class="jump" style="margin:0 0 16px"><button data-jump>How did we get these numbers?</button></p>
     <table class="stack" id="aTbl"><thead><tr><th>Brand</th><th>Rating</th><th>Type</th><th class="r">Total cost</th><th class="r">Your cash</th><th class="r">Left a year</th><th class="r">Earns back cost</th><th class="r">Stores there</th><th>Why</th></tr></thead><tbody></tbody></table>
     <p class="small mute" style="margin-top:16px;max-width:80ch">“Fits” means your cash covers the share you chose, the store pays you what you need, and it still earns 1.25 times its loan payments, a cushion lenders commonly want. It is not a loan approval: credit history, experience and collateral count too. Many brands also set minimum cash and net worth for buyers, which this data doesn't include, so ask before you spend money on a deal.</p>
   </div>
 </div>
 <style>
-.hin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:22px 0 26px}.hin .f{grid-template-rows:auto 44px auto}
+.hin{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding:22px 0 26px}.hin .f{grid-template-rows:auto 44px auto}
 #hHead{font-size:clamp(28px,4vw,46px)}#hHead mark{background:var(--slab);color:#101418;padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hfacts{list-style:none;margin:0;padding:0}.hfacts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:10px 0;border-bottom:1px solid var(--rule)}.hfacts b{font-variant-numeric:tabular-nums;text-align:right}.hfacts span{grid-column:1/-1}
 .h2c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding:26px 0 40px;border-top:1px solid var(--rule)}
 #hTbl td button{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}#hTbl td button:focus-visible{outline:3px solid var(--slate)}#hTbl tr.on td{background:var(--soft)}#hTbl tr.on td:first-child{box-shadow:inset 5px 0 var(--slab);padding-left:14px}
-@media(max-width:820px){.hin{grid-template-columns:repeat(2,minmax(0,1fr))}.h2c{grid-template-columns:minmax(0,1fr);gap:30px}}@media(max-width:600px){.hin .f span{min-height:0}}@media(max-width:480px){.hin{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.hin{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:820px){.h2c{grid-template-columns:minmax(0,1fr);gap:30px}}@media(max-width:600px){.hin .f span{min-height:0}}@media(max-width:480px){.hin{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div id="vHvac" class="wrap" hidden style="padding-bottom:50px">
   <div class="hin">
+    <label class="f"><span>Business</span><select id="h-biz"></select><small>Pick a franchise to switch back</small></label>
     <label class="f"><span>Metro area</span><select id="h-metro"></select><small>42 large U.S. metro areas</small></label>
     <label class="f"><span>Yearly sales ($)</span><input id="h-rev" inputmode="decimal" autocomplete="off"><small id="h-revS"></small></label>
     <label class="f"><span>Asking price ($)</span><input id="h-price" inputmode="decimal" autocomplete="off"><small id="h-priceS"></small></label>
     <label class="f"><span>Who runs it</span><select id="h-mgr"><option value="">I run it myself</option><option value="1">I hire a manager</option></select><small id="h-mgrS"></small></label>
   </div>
-  <section aria-live="polite"><h1 id="hHead"></h1><p id="hSub" style="margin:14px 0 24px;font-size:17px;max-width:72ch"></p></section>
+  <section aria-live="polite"><h1 id="hHead"></h1><p id="hSub" style="margin:14px 0 0;font-size:17px;max-width:72ch"></p><p class="jump" style="margin-bottom:24px"><button data-jump>How did we get these numbers?</button></p></section>
   <section class="verdict" id="hVerdict"></section>
   <div class="kpis" id="hKpis"></div>
   <div class="h2c">
@@ -107,18 +109,6 @@ a{color:inherit}[hidden]{display:none!important}
   <p class="mute" style="margin:8px 0 14px;max-width:80ch">The same typical HVAC business placed in each metro, using that metro's pay, prices and rent. Your sales and price above don't change this table. The deal rating here counts a hired manager's pay, so it shows what the business earns beyond paying you for your work.</p>
   <div class="stq"><select id="h-sort" aria-label="Sort metros"><option value="best">Best overall</option><option value="left">Most left a year</option><option value="mkt">Strongest market</option><option value="comp">Most homes per contractor</option><option value="pay">Lowest technician pay</option><option value="name">A to Z</option></select></div>
   <table class="stack" id="hTbl"><thead><tr><th>Metro area</th><th>Deal</th><th>Market</th><th class="r">Left if you run it</th><th class="r">Left with a manager</th><th class="r">Technician pay, an hour</th><th class="r">Contractors</th><th class="r">Homes per contractor</th><th class="r">Heating + cooling need</th></tr></thead><tbody></tbody></table>
-  <div class="how" style="padding-bottom:0"><div><h2>How the HVAC numbers work</h2><ul>
-    <li><b>The typical business</b> has $1.48M in yearly sales, $304K in owner earnings and a $750K price. Those are the medians of 562 HVAC sales reported on <a href="https://www.bizbuysell.com/learning-center/valuation-benchmarks/hvac/">BizBuySell</a>.</li>
-    <li><b>The cost split is our estimate</b>, set to match those earnings. It fits the gross margins contractors report: 36% on installs and 43% on service (<a href="https://www.phcppros.com/articles/24533-acca-and-farmington-consulting-group-to-reveal-2026-contractor-of-the-future-study-results-in-free-webinar">ACCA, 2026</a>).</li>
-    <li><b>Businesses that sell do better than most.</b> The same study puts the average contractor's net profit at 7% of sales, and 18% of contractors make nothing.</li>
-    <li><b>A hired manager</b> costs about $100K a year, adjusted for local pay. That figure is our estimate.</li>
-    <li><b>Left a year</b> is after a 10-year loan on 80% of the cost at 10.25%, before income tax. If you run it yourself, it is also your pay.</li></ul></div>
-    <div><h2>How the market rating works</h2><ul>
-    <li><b>Two things count equally:</b> homes per contractor (less competition) and yearly heating plus cooling need (more work). The top third of metros is strong, the bottom third weak.</li>
-    <li><b>Contractors include plumbers.</b> The Census counts plumbing, heating and air conditioning firms together, and leaves out one-person firms with no employees.</li>
-    <li><b>Homes</b> means single-family homes lived in by their owners, the main customers for residential HVAC.</li>
-    <li><b>Weather comes from one station</b> per metro, so inland and coastal parts can differ a lot.</li>
-    <li>Pay: <a href="https://www.bls.gov/oes/tables.htm">BLS, May 2025</a>. Contractors: <a href="https://www.census.gov/programs-surveys/cbp.html">Census, 2023</a>. Homes: <a href="https://www.census.gov/programs-surveys/acs">Census, 2025</a>. Weather: <a href="https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals">NOAA, 1991 to 2020</a>. These don't change daily.</li></ul></div></div>
 </div>
 <style>
 .ask{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}.ask button{font-weight:600;font-size:15px;padding:6px 14px;background:var(--soft);border-color:transparent}
@@ -134,6 +124,7 @@ a{color:inherit}[hidden]{display:none!important}
 @media(max-width:700px){.anc{grid-template-columns:repeat(2,minmax(0,1fr))}.ask{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px}.ask button{flex:none}.anown{grid-template-columns:minmax(0,1fr)}.anb>div{grid-template-columns:118px minmax(0,1fr) 72px;gap:8px;font-size:14px}}
 </style>
 <div id="vAn" class="wrap" hidden style="padding-top:26px;padding-bottom:50px">
+  <p style="margin-bottom:18px"><a href="#store" id="anBack" style="font-weight:700">← Back</a></p>
   <h2>Ask a question</h2>
   <div class="ask" id="anAsk"></div>
   <div class="anc">
@@ -170,7 +161,7 @@ a{color:inherit}[hidden]{display:none!important}
     <div class="seg" role="group" aria-label="How you're buying"><button id="mBuy" aria-pressed="true">Buy existing store</button><button id="mNew" aria-pressed="false">Open a new one</button></div>
   </div>
   <section class="hero" aria-live="polite">
-    <div><h1 id="head">Loading…</h1><p id="sub"></p></div>
+    <div><h1 id="head">Loading…</h1><p id="sub"></p><p class="jump"><button data-jump>How did we get these numbers?</button></p></div>
     <div class="vs" id="vs"></div>
   </section>
   <section class="verdict" id="verdict" aria-live="polite"></section>
@@ -244,16 +235,28 @@ details summary::before{content:"+";width:1.2em}details[open] summary::before{co
   <div class="filt"><input id="q" type="search" placeholder="Search brands" aria-label="Search brands"><select id="fc" aria-label="Category"></select>
   <select id="fs" aria-label="Sort"><option value="name">Sort: A to Z</option><option value="lo">Lowest investment</option><option value="sales">Highest average sales</option><option value="load">Lowest royalty + ads</option><option value="ratio">Most sales per $ invested</option></select></div>
   <table class="stack" id="tbl"><thead><tr><th>Brand</th><th>Type</th><th class="r">New-store investment</th><th class="r">Royalty + ads</th><th class="r">Average sales</th><th>Source</th></tr></thead><tbody></tbody></table>
+  <p style="margin-top:14px"><button id="tblMore" hidden></button></p>
 </div></section>
+<style>
+.jump{font-size:15px!important;margin-top:10px!important}.jump button,#tblMore{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}.jump button:focus-visible,#tblMore:focus-visible{outline:3px solid var(--slate)}
+#src{padding-top:44px;padding-bottom:10px;scroll-margin-top:10px}#srcMath{list-style:none;padding:0;margin:18px 0 26px;display:grid;gap:14px;max-width:92ch}#srcMath b{font-variant-numeric:tabular-nums}#srcMath .f1{display:block;font-weight:800;margin-bottom:2px}
+#srcTbl td{vertical-align:top}#srcTbl td:nth-child(2){white-space:nowrap}#srcTbl .kind{display:block;font-size:13px;font-weight:700}.kind.y{color:var(--good)}.kind.e{color:var(--bad)}
+.dig{background:var(--soft);border-radius:6px;padding:18px;margin-top:26px}.dig ul{margin:10px 0 0;padding-left:20px}.dig li{margin-bottom:6px}
+@media(max-width:600px){#srcTbl tr{display:block}#srcTbl td{display:block;text-align:left}#srcTbl td::before{display:none}#srcTbl td:first-child{font-weight:700}}
+</style>
+<section class="wrap" id="src" tabindex="-1">
+  <h2>How we got these numbers</h2>
+  <p class="mute" id="srcP" style="margin-top:8px;max-width:80ch"></p>
+  <ol id="srcMath"></ol>
+  <table class="stack" id="srcTbl"><thead><tr><th>Number</th><th>Value</th><th>How we got it</th><th>Where it comes from</th></tr></thead><tbody></tbody></table>
+  <div class="dig" id="srcDig"><h3>Analyze the data further</h3><ul></ul></div>
+</section>
 <section class="wrap how">
   <div><h2>How it works</h2><ul>
     <li><b>Break-even sales</b> = (fixed costs + loan payments) ÷ the share of each sales dollar left after goods, hourly labor, card fees, royalty and ads.</li>
     <li><b>Full cost earned back</b> treats the purchase as if you paid all cash, so borrowing can't make it look quicker. <b>Money back</b> on your own cash is faster only because the lender put up the rest.</li>
     <li><b>Part of labor is fixed.</b> A store needs a manager and a minimum crew however slow it is. The calculator starts at 40% fixed.</li>
-    <li><b>The asking price guess</b> is 3 times the store's yearly cash before loan payments, and never under 15% of sales. Replace it with the real price.</li>
-    <li><b>Loan rate</b> starts at 10.25%: the SBA 7(a) cap for loans over $350,000 with prime at 7.25% (December 2026).</li>
     <li><b>The rating</b> uses four checks: loan payments covered 1.25 times, sales able to fall 15%, full cost earned back by your target year, and $50K a year for you. All met is green. Any near miss makes it yellow. Red means a clear fail: loan not covered, under 5% cushion, over twice your target, or under $20K for you. These cut-offs are our judgment, not an industry standard.</li>
-    <li><b>Location</b> changes the starting figures only. Sales and the goods share follow local prices, labor follows local pay for that kind of job, and rent follows half of the local gap in housing rents, because no free source covers store rents everywhere. It doesn't change the cost to open a new store. Pay: <a href="https://www.bls.gov/oes/tables.htm">BLS, May 2025</a>. Prices and rents: <a href="https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area">BEA, 2025</a>. Minimum wage: <a href="https://www.nextep.com/blog/2027-minimum-wage-increases-for-states-and-cities/">Nextep, 2027</a>.</li>
     <li>Results are before income tax and don't count what you could resell the store for.</li></ul></div>
   <div><h2>What to replace first</h2><ul>
     <li><b>Sales:</b> a brand average says little about one store. Ask the seller for three years of tax returns and monthly sales reports.</li>
@@ -280,7 +283,7 @@ const SAY = {
   cushion: x => x < 0 ? 'Expected sales are below break-even' : `Sales can fall ${Math.round(x * 100)}% before you lose money (good: 15%)`,
   payback: (x, v) => x === null ? 'Never earns back its cost in 30 years' : `Earns back its cost in ${yrs(x)} (good: ${v.target} or less)`,
   you: x => `${big(x)} a year for you, before tax (good: $50K)` };
-const KEY = 'franchise-break-even:v1', CUSTOM = '__custom';
+const KEY = 'franchise-break-even:v1', CUSTOM = '__custom', HVACB = '__hvac';
 const F = {  // key: [label, unit, help]
   price: ['', '$', ''], transfer: ['Transfer fee to the franchisor', '$', ''], extra: ['Closing, repairs, cash cushion', '$', ''],
   sales: ['Yearly sales', '$', ''], ticket: ['Average order or visit', '$', 'Only used to turn sales into customers a day'],
@@ -334,8 +337,8 @@ function buildFields() {
 }
 function draw() {
   const b = brandOf(st.brand), v = values(), r = Calc.run(v), name = b.name, bad = !isFinite(r.be);
-  document.querySelectorAll('[data-k]').forEach(i => { if (i !== document.activeElement) i.value = fmt(i.dataset.k, v[i.dataset.k]); });
-  document.querySelectorAll('[data-t]').forEach(t => { const k = t.dataset.t, y = k in st.mine; t.textContent = y ? 'yours' : KNOWN[k]?.(b) && !b.custom ? 'filed' : TRACK.includes(k) ? 'guess' : ''; t.className = y ? 'you' : ''; });
+  document.querySelectorAll('#fields [data-k]').forEach(i => { if (i !== document.activeElement) i.value = fmt(i.dataset.k, v[i.dataset.k]); });
+  document.querySelectorAll('#fields [data-t]').forEach(t => { const k = t.dataset.t, y = k in st.mine; t.textContent = y ? 'yours' : KNOWN[k]?.(b) && !b.custom ? 'filed' : TRACK.includes(k) ? 'guess' : ''; t.className = y ? 'you' : ''; });
   const g = TRACK.filter(k => !(k in st.mine) && !(KNOWN[k]?.(b) && !b.custom) && !(st.mode === 'new' && k === 'transfer')).length;
   $('#guess').textContent = g ? `${g} of these are still our guesses, marked “guess”. Replace them with the seller's figures and the answer becomes about this store.` : 'Every key figure is yours or from the franchise documents.';
   $('#mBuy').setAttribute('aria-pressed', st.mode === 'buy'); $('#mNew').setAttribute('aria-pressed', st.mode === 'new');
@@ -362,7 +365,7 @@ function draw() {
   // the crew the store keeps on doesn't shrink with sales, so hold its dollars still
   const at = m => { const s = v.sales * m, lf = v.labor * v.laborFixed / 100; return Calc.run({ ...v, sales: s, labor: v.labor - lf, laborFixed: 0, other: v.other + r.laborFixed }); };
   $('#sens tbody').innerHTML = [.8, .9, 1, 1.1, 1.2].map(m => { const q = at(m); return `<tr ${m === 1 ? 'style="font-weight:700"' : ''}><td>${m === 1 ? 'As entered' : (m > 1 ? '+' : '−') + Math.round(Math.abs(m - 1) * 100) + '%'}</td><td class="r num">${big(v.sales * m)}</td><td class="r num ${q.profit < 0 ? 'neg' : ''}">${big(q.profit)}</td><td class="r">${yrs(q.payback)}</td></tr>`; }).join('');
-  chart(r, v); compare(); location2(b, v);
+  chart(r, v); compare(); location2(b, v); if (!$('#vStore').hidden) explain();
   if (stKey !== st.brand + st.place) { stKey = st.brand + st.place; stAll = false; $('#stQ').value = ''; stores(); }
 }
 function location2(b, v) {
@@ -397,7 +400,7 @@ async function stores() {
   const ch = SB[name].changes.filter(c => p.id === 'US' || (p.id.length === 2 ? c[4] === p.st : c[6] === p.id)).slice(0, 12);
   $('#stCh').hidden = !ch.length; $('#stNew').innerHTML = ch.map(c => `<li>${c[1] === 'opened' ? 'Added' : 'Removed'} ${day(c[0])}: ${esc([c[2], c[3], c[4]].filter(Boolean).join(', '))}</li>`).join('');
 }
-function setPlace(id) { st.place = id; $('#place').value = $('#a-place').value = id; buildFields(); draw(); if (!$('#vAfford').hidden) affordView(); keep(); }
+function setPlace(id) { st.place = id; $('#place').value = $('#a-place').value = id; buildFields(); draw(); if (!$('#vAfford').hidden) { affordView(); explain(); } keep(); }
 let last, stKey = '';
 function chart(r, v) {
   last = [r, v]; const el = $('#chart'), W = el.clientWidth, H = 250; if (!W) return;
@@ -421,8 +424,9 @@ function listed() {
   const q = $('#q').value.trim().toLowerCase(), c = $('#fc').value, s = $('#fs').value;
   return D.brands.filter(b => (!q || b.name.toLowerCase().includes(q)) && (!c || b.cat === c)).sort((a, b) => ({ name: 0, lo: a.lo - b.lo, sales: (b.sales || 0) - (a.sales || 0), load: load(a) - load(b), ratio: ratio(b) - ratio(a) })[s] || a.name.localeCompare(b.name));
 }
+let tblAll = false;
 function table() {
-  const rows = listed();
+  const every = listed(), few = !tblAll && !$('#q').value.trim() && !$('#fc').value, rows = few ? every.slice(0, 10) : every; $('#tblMore').hidden = !few; $('#tblMore').textContent = `Show all ${every.length} brands`;
   $('#tbl tbody').innerHTML = rows.map(b => `<tr><td><button data-b="${esc(b.name)}">${esc(b.name)}</button></td><td data-l="Type">${esc(D.categories[b.cat].label)}</td><td data-l="New-store investment" class="r num">${big(b.lo)} to ${big(b.hi)}</td><td data-l="Royalty + ads" class="r num">${b.roy == null ? 'varies' : b.roy === 0 && b.fixed ? 'flat fee' : +(b.roy + (b.ad || 0)).toFixed(2) + '%'}</td><td data-l="Average sales" class="r num">${b.sales ? big(b.sales) + (/estimate/i.test(b.salesNote) ? ' est.' : '') : 'not published'}</td><td data-l="Source"><a href="${esc(b.url)}">${esc(b.src)}</a>${b.fdd ? ', ' + esc(b.fdd) : ''}</td></tr>`).join('') || '<tr><td colspan="6">No brand matches. Pick “Another franchise” at the top and type in its figures.</td></tr>';
 }
 const ME = ['cash', 'other', 'living', 'income', 'reserve', 'down'];
@@ -513,11 +517,67 @@ function hvacView() {
   const H = ['Metro area', 'Deal', 'Market', 'Left if you run it', 'Left with a manager', 'Technician pay, an hour', 'Contractors', 'Homes per contractor', 'Heating + cooling need'];
   $('#hTbl tbody').innerHTML = [...HR].sort(by).map(y => `<tr class="${y.m.id === id ? 'on' : ''}">` + [`<button data-h="${y.m.id}">${esc(y.p.name)}</button>`, chip(y.hired.q.level), mktChip(y.level), big(y.r.profit), big(y.hired.r.profit), '$' + y.m.pay.toFixed(2), y.m.firms.toLocaleString(), Math.round(y.per).toLocaleString(), y.need.toLocaleString()].map((c, j) => `<td data-l="${H[j]}" class="${j > 2 ? 'r num' : ''} ${j === 4 && y.hired.r.profit < 0 ? 'neg' : ''}">${c}</td>`).join('') + '</tr>').join('');
 }
+let from = '#store', preset = null, DIG = [];
+const LINK = { bea: ['BEA price levels, 2025', 'https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area'], bls: ['BLS pay survey, May 2025', 'https://www.bls.gov/oes/tables.htm'], sba: ['SBA rate cap, December 2026', 'https://www.nerdwallet.com/blog/small-business/sba-loan-rates/'],
+  nra: ['National Restaurant Association', 'https://restaurant.org/research-and-media/media/press-releases/new-resource-from-national-restaurant-association-provides-insights-into-operational-realities/'], atp: ['Brand store finders, via All The Places', 'https://alltheplaces.xyz'], bbs: ['BizBuySell, 562 HVAC sales', 'https://www.bizbuysell.com/learning-center/valuation-benchmarks/hvac/'],
+  acca: ['ACCA contractor study, 2026', 'https://www.phcppros.com/articles/24533-acca-and-farmington-consulting-group-to-reveal-2026-contractor-of-the-future-study-results-in-free-webinar'], cbp: ['US Census business counts, 2023', 'https://www.census.gov/programs-surveys/cbp.html'], acs: ['US Census household survey, 2025', 'https://www.census.gov/programs-surveys/acs'], noaa: ['NOAA climate normals', 'https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals'],
+  fcs: ['Franchise Cost Sheet (80 brands)', 'https://franchisecostsheet.com/en/'], fvs: ['FranchiseVS (106 brands)', 'https://franchisevs.com/'] };
+const KIND = { y: 'You entered it', f: 'Published figure', e: 'Our estimate', m: 'Estimate adjusted with official data', c: 'Calculated' };
+const by1 = x => '×' + x.toFixed(2), pct1 = x => (+x.toFixed(1)) + '%', poss = n => n + (/s$/i.test(n) ? "'" : "'s");
+// the working behind whatever is on screen: [number, value, how, kind, sources]
+function explain() {
+  const a = !$('#vAfford').hidden, h = !$('#vHvac').hidden, an = !$('#vAn').hidden, link = k => { const [t, u] = LINK[k] || k; return `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`; }; let P, M = [], T = [];
+  const beMath = (v, r) => [['Break-even sales', isFinite(r.be) ? `Out of each sales dollar, <b>${(r.keep * 100).toFixed(1)}¢</b> is left after ${h ? 'equipment and parts, hourly labor, fuel and card fees' : 'goods, hourly labor, card fees and franchise fees'}. Bills that don't change with sales are <b>${usd(r.fixed)}</b> a year, and loan payments are <b>${usd(r.debt)}</b>. So (${usd(r.fixed)} + ${usd(r.debt)}) ÷ ${r.keep.toFixed(3)} = <b>${usd(r.be)}</b>.` : 'Goods, labor and fees use up every sales dollar, so no level of sales breaks even.'],
+    ['Left a year', `${usd(v.sales)} in sales × ${r.keep.toFixed(3)} = ${usd(v.sales * r.keep)}. Take away ${usd(r.fixed)} in fixed bills and ${usd(r.debt)} in loan payments: <b>${usd(r.profit)}</b>.`]];
+  const loan = (v, r, mine) => ['Loan payments', `${usd(r.debt)} a year`, `${usd(r.loan)} borrowed (${pct1(100 - v.down)} of ${usd(r.project)}) at ${v.rate}% for ${v.term} years`, 'c', mine ? [] : ['sba']];
+  if (an) {
+    P = 'Each dataset on this page comes from the sources below. The findings are worked out in your browser from the rows in the table.';
+    T = [['Business counts and pay', '38 types, 42 metros', 'Firms with employees, divided by households, compared with the same figure for the whole U.S.', 'f', ['cbp', 'acs']], ['Brand fees, cost and sales', '186 brands', 'Copied from franchise disclosure documents by two sites. We compared a sample, not every filing.', 'f', ['fcs', 'fvs']], ['“Left a year” and “years to earn back”', '149 brands', 'Our calculator, run on each brand with its average sales and our cost estimates', 'e', []], ['Pay, prices and rents', '42 metros', 'Used as published', 'f', ['bls', 'bea']], ['Store counts', `${Object.keys(SI.brands).length} brands`, 'Addresses counted by state and metro area, checked every day', 'f', ['atp']]]; DIG = [];
+  } else if (h && HV) {
+    const s = st.hv, x = hvDeal(s.m, s), { v, r, m, L, p } = x, u = HV.metros[0], MO = HV.model, y = HR.find(q => q.m.id === s.m), place = inPlace(p).slice(4);
+    P = `The working for an HVAC business${inPlace(p)}, using exactly what's on the page now.`;
+    M = [...beMath(v, r), ['Market rating', `${esc(place[0].toUpperCase() + place.slice(1))} has ${m.homes.toLocaleString()} owner-occupied houses and ${m.firms.toLocaleString()} contractors, or <b>${Math.round(y.per).toLocaleString()} homes each</b>. Its yearly heating and cooling need is ${m.hdd.toLocaleString()} + ${m.cdd.toLocaleString()} = <b>${y.need.toLocaleString()}</b> degree days. We rank all 42 metros on both and average the two ranks. The top third is strong, the bottom third weak.`]];
+    T = [['Yearly sales', usd(v.sales), s.rev ? 'You typed this in' : `Median sales of HVAC businesses that sold, ${usd(MO.sales)}, ${by1(L.price)} for local prices`, s.rev ? 'y' : 'm', s.rev ? [] : ['bbs', 'bea']], ['Asking price', usd(v.price), s.price ? 'You typed this in' : `Yearly earnings of ${usd(x.sde)} × ${(MO.price / MO.earnings).toFixed(2)}, the median sale price divided by median earnings`, s.price ? 'y' : 'm', s.price ? [] : ['bbs']],
+      ['Equipment and parts', pct1(v.cogs) + ' of sales', `${MO.cogs}% nationally, adjusted for local prices. Set so all costs add up to the earnings sellers report`, 'e', ['acca']], ['Technicians and office', pct1(v.labor) + ' of sales', `${MO.labor}% nationally. Technicians earn $${m.pay.toFixed(2)} an hour here vs. $${u.pay.toFixed(2)}, ${by1(L.wage)}, divided by local prices`, 'm', ['bls', 'bea']],
+      ['Shop rent', `${usd(v.rent)} a year`, `${MO.rent}% of national sales, ${by1(L.rent)}. We count half the local gap in housing rents, because store rents aren't published for every place`, 'm', ['bea']], ['Trucks, insurance, ads', `${usd(v.other - (s.mgr ? x.mgr : 0))} a year`, `${MO.other}% of sales`, 'e', []], ['Fuel and card fees', MO.varo + '% of sales', 'Typical share', 'e', []],
+      ...(s.mgr ? [['Manager', `${usd(x.mgr)} a year`, `${usd(MO.manager)} nationally, ${by1(L.wage)} for local pay`, 'e', []]] : []), loan(v, r), ['Contractors', m.firms.toLocaleString(), 'Plumbing, heating and AC firms with employees. The Census doesn\'t separate plumbers', 'f', ['cbp']], ['Homes', m.homes.toLocaleString(), 'Single-family houses lived in by their owners', 'f', ['acs']], ['Heating and cooling need', y.need.toLocaleString(), 'Degree days at one weather station, 1991 to 2020 average', 'f', ['noaa']]];
+    DIG = [['Compare plumbing and HVAC competition in all 42 metros', { ds: 'across', type: '238220', x: 'vs', dir: 'low', find: p.name }], ['Compare HVAC technician pay with local prices', { ds: 'metros', x: 'price', y: 'hvac', find: p.name }], [`See which other businesses are scarce${inPlace(p)}`, { ds: 'types', place: s.m, x: 'vs', dir: 'low', find: 'Plumbing' }]];
+  } else if (a) {
+    const m = mine(), has = (st.me.cash || 0) + (st.me.other || 0) > 0, pl = placeOf(st.place); P = 'The working behind the list above.';
+    M = has ? [['What your cash can reach', `${usd(st.me.cash || 0)} in cash − ${usd(Math.min(m.reserve, st.me.cash || 0))} kept safe${st.me.other ? ` + ${usd(st.me.other)} other money` : ''} = <b>${usd(m.deal)}</b> for the deal. If that covers ${m.down}% of the cost, the most it can reach is ${usd(m.deal)} ÷ ${m.down / 100} = <b>${usd(Math.min(m.deal * 100 / m.down, m.deal + Calc.MAX_LOAN))}</b>.`], ['What the store must pay you', `${usd(st.me.living || 0)} living costs − ${usd(st.me.income || 0)} other income = <b>${usd(m.need)}</b> a year.`]] : [];
+    M.push(['How brands are sorted', 'We run the store calculator on every brand. It fits if your cash covers your share and, after paying you, the store still earns 1.25 times its loan payments.']);
+    T = [['Brand sales and fees', '186 brands', `Averages from franchise disclosure documents${st.place === 'US' ? '' : ', with sales adjusted for local prices'}. 34 brands publish no sales, so we can't judge them`, 'f', ['fcs', 'fvs']], ['Store costs', 'By type of business', `Typical shares of sales for food or goods, labor and rent${st.place === 'US' ? '' : `, adjusted for pay, prices and rents in ${inPlace(pl).slice(4)}`}`, 'm', ['nra', 'bls', 'bea']],
+      ['Price of a store', st.aMode === 'new' ? 'Middle of range' : '3 × yearly cash', st.aMode === 'new' ? 'Halfway between the lowest and highest cost to open in the disclosure document' : 'Three times what an average store would make before loan payments, and at least 15% of sales. Real asking prices will differ', st.aMode === 'new' ? 'f' : 'e', st.aMode === 'new' ? ['fcs', 'fvs'] : []], ['Loan', '10.25%, 10 years', 'The highest rate allowed on SBA 7(a) loans over $350,000 with prime at 7.25%', 'f', ['sba']], ['Stores there', `${Object.keys(SI.brands).length} brands`, 'Addresses counted by state and metro area, checked every day', 'f', ['atp']]];
+    DIG = [['Do costlier brands leave you more?', { ds: 'brands', place: st.place, x: 'open', y: 'left' }], ['Rank every brand by what it leaves you', { ds: 'brands', place: st.place, x: 'left', dir: 'high' }]];
+  } else {
+    const b = brandOf(st.brand), c = D.categories[b.cat], v = values(), r = Calc.run(v), pl = placeOf(st.place), L = factors(b, pl), us = D.places[0], loc = pl.id !== 'US', job = JOB[b.cat] || 'fast', my = k => k in st.mine, doc = b.custom ? [] : [[`${b.src}${b.fdd ? ', ' + b.fdd : ''}`, b.url]], food = JOB[b.cat] === undefined, sit = b.cat === 'sitdown';
+    const row = (k, l, val, how, kind, src) => my(k) ? [l, val, 'You typed this in', 'y', []] : [l, val, how, kind, src], cash = v.sales * (1 - (v.cogs + v.labor + v.varo + v.roy + v.ad) / 100) - v.rent - v.other - v.fixed, base = b.sales ?? c.medianSales ?? 800000;
+    P = `The working for ${st.label ? `the ${b.name} at ${st.label}` : `${b.name}${inPlace(pl)}`}, using exactly what's on the page now. Anything marked “our estimate” is the first thing to replace with the seller's figure.`;
+    M = [...beMath(v, r), ['Rating', 'The store is checked four ways: loan cover, how far sales can fall, how fast it earns back its cost, and what it leaves you. Its color is its worst result.']];
+    T = [row('sales', 'Yearly sales', usd(v.sales), `${b.sales ? `${esc(poss(b.name))} average, ${usd(base)} (${esc(b.salesNote)})` : `No published figure, so the middle value for ${esc(c.label.toLowerCase())}, ${usd(base)}`}${loc ? `, ${by1(L.price)} for local prices` : ''}`, b.sales && !loc ? 'f' : b.sales ? 'm' : 'e', [...doc, ...(loc ? ['bea'] : [])]),
+      row('price', st.mode === 'new' ? 'Cost to open' : 'Asking price', usd(v.price), st.mode === 'new' ? `Halfway between ${usd(b.lo)} and ${usd(b.hi)}` : 3 * cash > v.sales * .15 ? `3 × ${usd(cash)}, the yearly cash before loan payments` : `15% of sales, our minimum, because the store makes only ${usd(cash)} a year before loan payments`, st.mode === 'new' ? 'f' : 'e', st.mode === 'new' ? doc : []),
+      row('cogs', 'Food or goods', pct1(v.cogs) + ' of sales', `${c.cogs}% is typical for ${esc(c.label.toLowerCase())}${loc ? `, ${by1(L.cogs)} because local stock prices rise less than sale prices` : ''}`.replace('because local stock prices rise less than sale prices', L.cogs < 1 ? 'because stock costs differ less by place than sale prices do' : 'for local stock and sale prices'), food ? 'm' : 'e', food ? ['nra'] : []),
+      row('labor', 'Labor', pct1(v.labor) + ' of sales', `${c.labor}% is typical${loc ? `. ${JOBNAME[job]} earn $${pl[job].toFixed(2)} an hour here vs. $${us[job].toFixed(2)} (${by1(L.wage)}), divided by local prices (${by1(L.price)})` : ''}`, food || sit || loc ? 'm' : 'e', [...(food || sit ? ['nra'] : []), ...(loc ? ['bls'] : [])]),
+      row('rent', 'Rent', `${usd(v.rent)} a year`, `${c.rent}% of sales is typical${loc ? `, ${by1(L.rent)}. We count half the local gap in housing rents, because store rents aren't published for every place` : ''}`, loc ? 'm' : 'e', loc ? ['bea'] : []),
+      row('varo', 'Card fees and supplies', pct1(v.varo) + ' of sales', 'Typical share', 'e', []), row('other', 'Utilities, insurance, other', `${usd(v.other)} a year`, `${c.other}% of sales`, 'e', []),
+      row('roy', 'Royalty', pct1(v.roy) + ' of sales', b.roy == null ? 'Not in our source, so it is set to 0' : 'As disclosed by the brand', b.roy == null || b.custom ? 'e' : 'f', doc), row('ad', 'Ad fund', pct1(v.ad) + ' of sales', b.ad == null ? 'Not in our source, so it is set to 0' : 'As disclosed by the brand', b.ad == null || b.custom ? 'e' : 'f', doc), row('fixed', 'Fixed franchise fees', `${usd(v.fixed)} a year`, b.fixed == null ? 'None found in our source' : 'As disclosed by the brand', b.fixed == null || b.custom ? 'e' : 'f', b.fixed == null ? [] : doc),
+      ...(st.mode === 'new' ? [] : [row('transfer', 'Transfer fee', usd(v.transfer), b.transfer == null ? 'No single figure found, so $10,000 is a placeholder' : 'As disclosed by the brand', b.transfer == null ? 'e' : 'f', b.transfer == null ? [] : doc)]), row('extra', 'Closing, repairs, cash cushion', usd(v.extra), '5% of sales', 'e', []), loan(v, r, ['down', 'rate', 'term'].some(my)),
+      ...(storeN(b.name, pl) == null ? [] : [['Stores listed', storeN(b.name, pl).toLocaleString(), `Counted${inPlace(pl) || ' across the U.S.'} from the brand's store finder on ${day(SI.brands[b.name].asof)}`, 'f', ['atp']]])];
+    DIG = [...(b.custom ? [] : [[`Compare ${b.name} with every other brand`, { ds: 'brands', place: st.place, x: 'left', dir: 'high', find: b.name }], [`See how ${poss(b.name)} sales compare with its cost to open`, { ds: 'brands', place: st.place, x: 'open', y: 'sales', find: b.name }]]), ...(pl.id.length === 5 ? [[`See which businesses are scarce${inPlace(pl)}`, { ds: 'types', place: st.place, x: 'vs', dir: 'low' }]] : []), ['Compare pay and prices across metro areas', { ds: 'metros', x: 'price', y: job === 'food' || job === 'maid' || job === 'retail' ? 'fast' : job, find: pl.id.length === 5 ? pl.name : '' }]];
+  }
+  if (!an) DIG.push(['Analyze your own data, such as the seller\'s monthly sales', { ds: 'own' }]);
+  $('#srcP').textContent = P; $('#srcMath').innerHTML = M.map(([t, x]) => `<li><span class="f1">${t}</span>${x}</li>`).join(''); $('#srcMath').hidden = !M.length;
+  $('#srcTbl tbody').innerHTML = T.map(([n, val, how, k, src]) => `<tr><td><b>${n}</b></td><td class="num">${val}</td><td>${how}</td><td><span class="kind ${k}">${KIND[k]}</span>${src.map(link).join(', ')}</td></tr>`).join('');
+  $('#srcDig').hidden = an; $('#srcDig ul').innerHTML = DIG.map(([t], i) => `<li><a href="#analyze" data-dig="${i}">${esc(t)}</a></li>`).join('');
+}
 function view() {
-  const an = location.hash === '#analyze', hv = location.hash === '#hvac', a = location.hash === '#afford'; $('#vAfford').hidden = !a; $('#vHvac').hidden = !hv; $('#vAn').hidden = !an; $('#vStore').hidden = a || hv || an; $('.all').hidden = hv || an;
-  for (const [t, on] of [['#tAfford', a], ['#tHvac', hv], ['#tAn', an], ['#tStore', !a && !hv && !an]]) on ? $(t).setAttribute('aria-current', 'page') : $(t).removeAttribute('aria-current');
-  if (an) Analyze.start({ D, HV, esc, big, defaults, placeOf, storeN, the: id => placeOf(id).id === 'US' ? 'the U.S.' : inPlace(placeOf(id)).slice(4), keep: c => { st.an = { ...c }; keep(); } }, { ...(placeOf(st.place).id.length === 5 ? { place: st.place } : {}), ...st.an });
+  const an = location.hash === '#analyze', hv = location.hash === '#hvac', a = location.hash === '#afford'; $('#vAfford').hidden = !a; $('#vHvac').hidden = !hv; $('#vAn').hidden = !an; $('#vStore').hidden = a || hv || an; $('.all').hidden = hv || an; $('.how').hidden = hv || an;
+  if (!an) from = hv ? '#hvac' : a ? '#afford' : '#store';
+  $('#anBack').href = from; $('#anBack').textContent = '← Back to ' + { '#hvac': 'the HVAC business', '#afford': 'What can I afford?', '#store': 'Check one store' }[from]; $('#h-biz').value = HVACB;
+  for (const [t, on] of [['#tAfford', a || (an && from === '#afford')], ['#tStore', !a && !(an && from === '#afford')]]) on ? $(t).setAttribute('aria-current', 'page') : $(t).removeAttribute('aria-current');
+  if (an) Analyze.start({ D, HV, esc, big, defaults, placeOf, storeN, the: id => placeOf(id).id === 'US' ? 'the U.S.' : inPlace(placeOf(id)).slice(4), keep: c => { st.an = { ...c }; keep(); } }, { ...(placeOf(st.place).id.length === 5 ? { place: st.place } : {}), ...st.an }, preset), preset = null;
   else if (hv) hvacView(); else if (a) affordView(); else if (last) chart(...last);
+  explain();
 }
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
 function load1(n) { st.brand = n; st.mine = {}; $('#brand').value = n; buildFields(); draw(); keep(); }
@@ -540,10 +600,13 @@ async function start(saved) {
   $('#place').value = $('#a-place').value = st.place; $('#place').onchange = $('#a-place').onchange = e => setPlace(e.target.value);
   $('#locTbl').onclick = e => { const i = e.target.dataset.p; if (i) { setPlace(i); scrollTo({ top: 0, behavior: 'smooth' }); } };
   const cats = Object.entries(D.categories);
-  $('#brand').innerHTML = `<option value="${CUSTOM}">Another franchise (type your own)</option>` + cats.map(([k, c]) => `<optgroup label="${esc(c.label)}">${D.brands.filter(b => b.cat === k).map(b => `<option>${esc(b.name)}</option>`).join('')}</optgroup>`).join('');
+  $('#h-biz').innerHTML = $('#brand').innerHTML = `<option value="${CUSTOM}">Another franchise (type your own)</option><optgroup label="Independent businesses"><option value="${HVACB}">HVAC business</option></optgroup>` + cats.map(([k, c]) => `<optgroup label="${esc(c.label)}">${D.brands.filter(b => b.cat === k).map(b => `<option>${esc(b.name)}</option>`).join('')}</optgroup>`).join('');
   $('#fc').innerHTML = '<option value="">All types</option>' + cats.map(([k, c]) => `<option value="${k}">${esc(c.label)}</option>`).join('');
   $('#allH').textContent = `All ${D.brands.length} brands`; $('#brand').value = st.brand; $('#label').value = st.label;
-  $('#brand').onchange = e => load1(e.target.value);
+  $('#brand').onchange = e => { if (e.target.value !== HVACB) return load1(e.target.value); $('#brand').value = st.brand; if (HV && st.place.length === 5) st.hv = { m: st.place, mgr: st.hv.mgr }; location.hash = 'hvac'; };
+  $('#h-biz').onchange = e => { const n = e.target.value; if (n === HVACB) return; load1(n); if (st.place !== st.hv.m) setPlace(st.hv.m); location.hash = 'store'; };
+  document.addEventListener('click', e => { if (e.target.matches('[data-jump]')) { $('#src').scrollIntoView({ behavior: 'smooth' }); $('#src').focus({ preventScroll: true }); } const d = e.target.closest?.('[data-dig]'); if (d) { e.preventDefault(); preset = DIG[+d.dataset.dig][1]; location.hash = 'analyze'; if (!$('#vAn').hidden) view(); scrollTo(0, 0); } });
+  $('#tblMore').onclick = () => { tblAll = true; table(); };
   $('#label').oninput = e => { st.label = e.target.value.trim(); draw(); keep(); };
   const mode = m => { st.mode = m; for (const k of ['price', 'transfer', 'ramp']) delete st.mine[k]; buildFields(); draw(); keep(); };
   $('#mBuy').onclick = () => mode('buy'); $('#mNew').onclick = () => mode('new');
@@ -559,14 +622,14 @@ async function start(saved) {
   new ResizeObserver(() => last && chart(...last)).observe($('#chart'));
   $('#a-cat').innerHTML = $('#fc').innerHTML; $('#a-mode').value = st.aMode;
   for (const k of ME) { const i = $('#m-' + k), show = () => { if (st.me[k] != null) i.value = st.me[k].toLocaleString('en-US'); }; show(); i.onblur = show;
-    i.oninput = () => { const t = i.value.replace(/[$,%\s]/g, ''), n = Number(t); if (t === '' || !isFinite(n) || n < 0) delete st.me[k]; else st.me[k] = k === 'down' ? Math.min(100, n) : n; affordView(); keep(); }; }
-  $('#a-mode').onchange = e => { st.aMode = e.target.value; affordView(); keep(); }; $('#a-cat').onchange = $('#a-sort').onchange = affordView;
+    i.oninput = () => { const t = i.value.replace(/[$,%\s]/g, ''), n = Number(t); if (t === '' || !isFinite(n) || n < 0) delete st.me[k]; else st.me[k] = k === 'down' ? Math.min(100, n) : n; affordView(); explain(); keep(); }; }
+  $('#a-mode').onchange = e => { st.aMode = e.target.value; affordView(); explain(); keep(); }; $('#a-cat').onchange = $('#a-sort').onchange = affordView;
   $('#aTbl').onclick = e => { const n = e.target.dataset.a; if (!n) return; const m = mine(); st.mode = st.aMode; st.label = ''; $('#label').value = ''; load1(n); st.mine = { down: m.down, ...(m.need ? { owner: m.need } : {}) }; buildFields(); draw(); keep(); location.hash = 'store'; scrollTo(0, 0); };
   try { const r = await fetch('data/hvac.json'); if (r.ok) HV = await r.json(); } catch {}
   if (HV) {
     if (!hvMetro(st.hv.m) || st.hv.m === 'US') st.hv.m = hvMetro(st.place) && st.place !== 'US' ? st.place : '41860';
     $('#h-metro').innerHTML = D.places.filter(p => p.id.length > 2).sort(byName).map(opt).join('');
-    const go = () => { hvacView(); keep(); };
+    const go = () => { hvacView(); explain(); keep(); };
     $('#h-metro').onchange = e => { st.hv = { m: e.target.value, mgr: st.hv.mgr }; go(); }; $('#h-mgr').onchange = e => { st.hv.mgr = !!e.target.value; go(); }; $('#h-sort').onchange = hvacView;
     for (const k of ['rev', 'price']) { const i = $('#h-' + k); i.oninput = () => { const t = i.value.replace(/[$,\s]/g, ''), n = Number(t); if (t === '' || !(n > 0)) delete st.hv[k]; else st.hv[k] = n; go(); }; i.onblur = () => setTimeout(hvacView); }
     $('#hTbl').onclick = e => { const i = e.target.dataset.h; if (i) { st.hv = { m: i, mgr: st.hv.mgr }; go(); scrollTo({ top: 0, behavior: 'smooth' }); } };
