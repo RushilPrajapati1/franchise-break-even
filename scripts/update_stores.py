@@ -8,7 +8,7 @@ a brand whose source file hasn't changed is skipped.
   python3 scripts/update_stores.py                 all brands
   python3 scripts/update_stores.py --only Popeyes  one brand
 """
-import argparse, collections, datetime, json, math, os, re, sys, time, urllib.request
+import argparse, collections, datetime, json, math, os, re, sys, time, urllib.error, urllib.request
 
 from shapely import STRtree
 from shapely.geometry import Point, shape
@@ -16,6 +16,10 @@ from shapely.geometry import Point, shape
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "app", "data", "stores")
 URL = "https://data.alltheplaces.xyz/runs/latest/output/{}.geojson"
+RUNS = "https://data.alltheplaces.xyz/runs/history.json"
+PARTIAL = 0.75     # under 75% of the brand's own unit count: look for a better crawl, else mark the list partial
+REJECT = 0.40      # under 40%: don't publish it at all
+LOOK_BACK = 100    # days of earlier crawls to look through
 DROP = 0.80        # keep the old list if a brand suddenly has under 80% of its stores...
 HOLD_DAYS = 28     # ...unless it stays that low for four weeks
 CHURN = 0.15       # above this share of openings + closings, the source changed, not the stores
@@ -53,19 +57,57 @@ class Areas:
         return props[int(hit[0])] if len(hit) else None
 
 
+def get(url, tries=3):
+    for attempt in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "franchise-break-even (github.com/RushilPrajapati1)"})
+            return urllib.request.urlopen(req, timeout=180)
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404):
+                raise
+            err = e
+        except OSError as e:
+            err = e
+        time.sleep(5 * (attempt + 1))
+    raise err
+
+
 def fetch(spider, seen_url):
     """(final url, features), or (url, None) when that file was already used."""
-    for attempt in range(3):
+    with get(URL.format(spider)) as r:
+        if r.url == seen_url:
+            return r.url, None
         try:
-            req = urllib.request.Request(URL.format(spider), headers={"User-Agent": "franchise-break-even (github.com/RushilPrajapati1)"})
-            with urllib.request.urlopen(req, timeout=180) as r:
-                if r.url == seen_url:
-                    return r.url, None
-                return r.url, json.loads(r.read())["features"]
-        except Exception as e:
-            err = e
-            time.sleep(5 * (attempt + 1))
-    raise err
+            return r.url, json.loads(r.read())["features"]
+        except ValueError:          # a crawl that was cut off; an earlier one may be whole
+            return r.url, []
+
+
+def run_of(url):
+    m = re.search(r"/runs/(\d{4}-\d\d-\d\d)", url)
+    return m[1] if m else ""
+
+
+HISTORY = []
+
+
+def earlier(url):
+    """The same file from earlier crawls, newest first."""
+    m = re.search(r"/runs/([^/]+)/", url)
+    if not m:
+        return
+    if not HISTORY:
+        with get(RUNS) as r:
+            HISTORY.extend(sorted((x["run_id"] for x in json.loads(r.read())), reverse=True))
+    oldest = (datetime.date.today() - datetime.timedelta(days=LOOK_BACK)).isoformat()
+    for run in HISTORY:
+        if oldest <= run < m[1]:
+            u = url.replace(m[1], run)
+            try:
+                with get(u, tries=1) as r:
+                    yield u, json.loads(r.read())["features"]
+            except (OSError, ValueError):
+                continue
 
 
 def clean(text):
@@ -81,7 +123,7 @@ def rows(features, only, areas):
         if only and p.get("brand:wikidata") not in only:
             continue
         lng, lat = g["coordinates"][:2]
-        if p.get("addr:country", "US") != "US" or not (-180 <= lng < -60 and 18 < lat < 72):
+        if p.get("addr:country", "US") not in ("US", "USA", "United States") or not (-180 <= lng < -60 and 18 < lat < 72):
             continue
         st = areas.find("state", lng, lat)
         if not st:
@@ -116,12 +158,21 @@ def compare(old, new):
 def update(name, src, areas, today, rec):
     path = os.path.join(OUT, slug(name) + ".json")
     old = load(path, None)
-    url, feats = fetch(src["spider"], rec.get("url"))
+    url, feats = fetch(src["spider"], rec.get("url") if "asof" in rec else None)
     if feats is None:
         return rec, "same"
-    new = rows(feats, src.get("only"), areas)
-    if not new:
-        raise ValueError("no US stores in the source file")
+    new, asof, about = rows(feats, src.get("only"), areas), run_of(url), src.get("about", 0)
+    if not new or len(new) < PARTIAL * about:
+        seen = f"{len(new)} of {len(feats)}"
+        for u, fs in earlier(url):
+            better = rows(fs, src.get("only"), areas)
+            if len(better) > 1.1 * len(new):
+                new, asof = better, run_of(u)
+            if new and len(new) >= PARTIAL * about:
+                break
+        if not new or len(new) < REJECT * about:
+            p = feats[0]["properties"] if feats else {}
+            raise ValueError(f"incomplete: latest {seen} features are US stores, best earlier {len(new)}, expected about {about}; sample {p.get('addr:country')} {p.get('brand:wikidata')} geometry {bool(feats and feats[0].get('geometry'))}")
     changes, note = (old or {}).get("changes", []), "first"
     if old:
         was = len(old["stores"])
@@ -143,7 +194,7 @@ def update(name, src, areas, today, rec):
                 ",\n".join(json.dumps(c, ensure_ascii=False) for c in changes) + '],\n"stores":[\n' +
                 ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in new) + "\n]}\n")
     n = collections.Counter(r[5] for r in new) + collections.Counter(r[7] for r in new if r[7])
-    return {"file": slug(name) + ".json", "url": url, "updated": today, "since": rec.get("since", today), "us": len(new), "in": dict(sorted(n.items()))}, note
+    return {"file": slug(name) + ".json", "url": url, "updated": today, "since": rec.get("since", today), "asof": asof, "us": len(new), **({"partial": about} if len(new) < PARTIAL * about else {}), "in": dict(sorted(n.items()))}, note
 
 
 def main():
@@ -165,6 +216,8 @@ def main():
             print(f"{name:45} {brands[name].get('us', 0):6}  {note}", flush=True)
         except Exception as e:
             failed.append(name)
+            if "incomplete" in str(e) and "asof" not in brands.get(name, {}):
+                brands.pop(name, None)      # never publish a list that was never complete
             print(f"{name:45} FAILED  {type(e).__name__}: {e}", flush=True)
     brands = {k: v for k, v in sorted(brands.items()) if v.get("us")}
     with open(ix_path, "w", encoding="utf-8") as f:
