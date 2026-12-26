@@ -1,5 +1,5 @@
 {"brand":"European Wax Center","fields":["id","lat","lng","street","city","state","zip","metro"],
-"changes":[],
+"changes":[["2026-12-26", "closed", "1233B Marina Blvd", "San Leandro", "CA", "94577", "41860"]],
 "stores":[
 ["WzeeNhdvhCLtctMWR75hBHOWGi0=",33.41068,-86.66719,"250 Doug Baker Blvd","Birmingham","AL","35242",""],
 ["v1FyNXLpJqTrrbcpqFC5k_Z3o98=",30.656,-87.90366,"6883 Highway 90, Suite 115","Daphne","AL","36526",""],
@@ -118,7 +118,6 @@
 ["GJUqGK9_7Bk8u_YtMbczhB0MfoA=",37.24966,-121.80354,"5638 Cottle Road #30","San Jose","CA","95123","41940"],
 ["JHojn4Mwa4HuHYcQ2eed2JZM8I0=",37.34042,-121.90645,"567 Coleman Avenue","San Jose","CA","95110","41940"],
 ["5RRC6woXJaKjkmcTM4ou03rx5Uc=",37.30277,-121.86518,"91 Curtner Ave","San Jose","CA","95125","41940"],
-["zSnTRyqKc7-3FUE-2Mr4OjQJ1Jw=",37.71119,-122.16398,"1233B Marina Blvd","San Leandro","CA","94577","41860"],
 ["_vtvcqJrs6tm1gS7QeAke7F2pug=",37.77845,-121.96875,"3141 Crow Canyon Place Suite E","San Ramon","CA","94583","41860"],
 ["knsFb1sg24qVp_NWr4wiP9MqQV0=",36.62039,-121.84532,"925 #B Playa Ave","Sand City","CA","93955",""],
 ["WCnH5kFg3g29WSnexeB0vzCT2RQ=",37.35229,-121.96139,"2034 El Camino Real","Santa Clara","CA","95050","41940"],

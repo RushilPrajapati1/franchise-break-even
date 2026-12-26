@@ -1,5 +1,5 @@
 {"brand":"Nothing Bundt Cakes","fields":["id","lat","lng","street","city","state","zip","metro"],
-"changes":[],
+"changes":[["2026-12-26", "closed", "595 Grand Avenue Ste 101", "San Marcos", "CA", "92078", "41740"]],
 "stores":[
 ["A7JWGt0-fIDpXtV-AizSx-mxhAI=",33.23537,-86.81265,"725 1st Street South Suite 3303","Alabaster","AL","35007",""],
 ["0F_AlmwMgsbajLkiXHfDVEl4ciI=",33.4502,-86.7308,"310 Summit Boulevard Suite 100","Birmingham","AL","35243",""],
@@ -147,7 +147,6 @@
 ["jZ0UyvB-3awpyI2QyhE8zmw5IMA=",37.31395,-121.7942,"2721 Aborn Road Suite 10","San Jose","CA","95121","41940"],
 ["tNX-zeWe6gNeO-xFEBRSy9Ue_kQ=",37.32156,-121.99234,"5138 Stevens Creek Blvd","San Jose","CA","95129","41940"],
 ["vdj2Z9v6nV-29oC-y4pVuWo5eo8=",37.6887,-122.13641,"699 Lewelling Boulevard 210","San Leandro","CA","94579","41860"],
-["keT9cEB3YY-wR4UIESe131Q4aaY=",33.13602,-117.17826,"595 Grand Avenue Ste 101","San Marcos","CA","92078","41740"],
 ["70uE4_1XFX8g8xGdL3VmYYfekFw=",33.7025,-117.88448,"3313 South Bristol Street","Santa Ana","CA","92704","31080"],
 ["71nfRvdrChw_y60zWYqsPjybJ3w=",37.3948,-121.94565,"3933 River Mark Plaza","Santa Clara","CA","95054","41940"],
 ["nSbNT5XWqb8EiA9yR3lKFdpZA9A=",34.39238,-118.46653,"19225 Golden Valley Rd","Santa Clarita","CA","91387","31080"],
@@ -570,7 +569,7 @@
 ["xXtD206YjSBF1oxl5b16D-5xtrM=",36.05822,-115.24365,"7155 South Rainbow Blvd Suite 120","Las Vegas","NV","89118","29820"],
 ["dbh6EE9qfNzTFCLgWSSK3BOngWQ=",36.1448,-115.27296,"8320 W. Sahara Avenue #140","Las Vegas","NV","89117","29820"],
 ["3mVA0ca1T_yfHJtSygj9rzReuKs=",39.47892,-119.78465,"5051 S. McCarran Boulevard","Reno","NV","89502",""],
-["1UK2p5boViRA8p7TaX2PnDgRa38=",39.53249,-119.86756,"5150 Mae Anne Ave Ste 820","Reno","NV","89523",""],
+["1UK2p5boViRA8p7TaX2PnDgRa38=",39.53249,-119.86756,"5150 Mae Anne Ave Ste 810","Reno","NV","89523",""],
 ["md2D3V0ERqokbvngqK-DYXtmKAQ=",42.71752,-73.80948,"110 Wolf Road Unit 2","Albany","NY","12205",""],
 ["aKsC9d9Is57nnJ1n816NlZKE-Cs=",43.00178,-78.82186,"1715 Niagara Falls Boulevard Ste 300","Amherst","NY","14228",""],
 ["3-UzCQ8ibQ485Iwg5V9aOHkxqfA=",40.78038,-73.77697,"23-92 Bell Blvd","Bayside","NY","11360","35620"],

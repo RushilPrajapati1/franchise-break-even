@@ -1,5 +1,5 @@
 {"brand":"The Goddard School","fields":["id","lat","lng","street","city","state","zip","metro"],
-"changes":[],
+"changes":[["2026-12-26", "closed", "404 Malcolm Dr", "Westminster", "MD", "21158", "12580"]],
 "stores":[
 ["9PxU3f25YlLK22AjaG8eEInqL0I=",33.4702,-86.6933,"3480 Brayfield Lane","Vestavia Hills","AL","35242",""],
 ["t40z3aw7INumHTApilpNHhwkG-8=",36.33482,-94.22011,"3702 SW H Street","Bentonville","AR","72712",""],
@@ -279,7 +279,6 @@
 ["7FtiGikY7Y3c90tcEs8ffTRrZOw=",39.4029,-76.574,"807 Gleneagles Court","Towson","MD","21286","12580"],
 ["yEQV9PdqL2kfhdYa_2Q-J6T_MFc=",39.33711,-77.33502,"3825 Carriage Hill Drive","Urbana","MD","21704","47900"],
 ["shzjqvRSm9WtHVkBzTH-kQFv9Yc=",38.6176,-76.96527,"7005 Saint Florian Drive","Waldorf","MD","20603","47900"],
-["B1XzBuNOWyIn3hAYcr1dwuUFs3w=",39.5634,-76.9787,"404 Malcolm Dr","Westminster","MD","21158","12580"],
 ["Ci2jAy4Y0CKiUB2XI8U1R1CPQaw=",42.522,-83.2244,"31655 Southfield Rd","Beverly Hills","MI","48025","19820"],
 ["TE8Fl-hqSmxLUpeL0AGM8D-s4Ks=",42.33181,-83.48955,"6697 N. Canton Center Road","Canton","MI","48187","19820"],
 ["itW-bBekt0tudjzZlP_Q3Cu-kJA=",42.7232,-83.4146,"6440 Citation Drive","Clarkston","MI","48346","19820"],
@@ -385,7 +384,7 @@
 ["9lqx8iTs9_m5HuMZ58VTQDJ_twU=",40.8038,-74.1165,"430 Lewandowski St","Lyndhurst","NJ","07071","35620"],
 ["aCx19Fui_TDGAELBLzr5WLlxYHQ=",40.30402,-74.3559,"22 Wilson Avenue","Manalapan","NJ","07726","35620"],
 ["jQTjiJ0womS8mzUeJ7TKjAlaedA=",40.7199,-74.2592,"50 Burnett Ave","Maplewood","NJ","07040","35620"],
-["a1WGo2MNB79lDX_d56S1V4xsgNk=",40.31261,-74.24556,"15 School Road E.","Marlboro","NJ","07746","35620"],
+["AVLO8ZqyuG0IIZbTRvW9S1-oHjc=",40.31261,-74.24556,"15 School Road E.","Marlboro","NJ","07746","35620"],
 ["JV1T4_zGubz_qh1NlF4Jm20QlR8=",40.40624,-74.2758,"300 Belchase Court","Matawan","NJ","07747","35620"],
 ["5LG0OE4itR9Wg4HzNIOvgIwX2PE=",39.90425,-74.83545,"10 Jennings Road","Medford","NJ","08055","37980"],
 ["KypFUimGRt2iCnU3zS6UBUafhlQ=",40.40962,-74.12434,"209 Harmony Road","Middletown","NJ","07748","35620"],

@@ -1,5 +1,5 @@
 {"brand":"Camp Bow Wow","fields":["id","lat","lng","street","city","state","zip","metro"],
-"changes":[],
+"changes":[["2026-12-26", "opened", "1019 Blue Ribbon Drive", "Sevierville", "TN", "37862", ""]],
 "stores":[
 ["Oxts7wYHiJcAxRe7IIoZiWj2ZfA=",61.16315,-149.84782,"1885 E 64th Ave","Anchorage","AK","99507",""],
 ["GRwyg9PDYeDdhikvL9FVq39fwtk=",33.41547,-86.8444,"2153 Clearbrook Road","Hoover","AL","35226",""],
@@ -188,6 +188,7 @@
 ["Oe32bnjhUnIEHipBnWfgO8euRc4=",35.18343,-89.83657,"2121 Whitten Road","Memphis","TN","38133",""],
 ["FhDXXQlRTa9BXLUAZRw44m-mwuQ=",35.08653,-89.85948,"6108 Quince Road","Memphis","TN","38119",""],
 ["q9x1njYHq4uCWw56WvGUd8Fy_ho=",36.21278,-86.51537,"3085 N. Mt Juliet Rd","Mt. Juliet","TN","37122","34980"],
+["SD84vE-u2NWIQcyz7hw4HBxt6Hw=",35.85072,-83.53657,"1019 Blue Ribbon Drive","Sevierville","TN","37862",""],
 ["RWvbBeme2smFaesDz4n-qNeJHM0=",36.00172,-86.49565,"200 Weakley Lane","Smyrna","TN","37167","34980"],
 ["_JynYAaZv8N78_ng0h9rE9TftnE=",30.42798,-97.67216,"13900 IH-35","Austin","TX","78728","12420"],
 ["h-fwm8M8P_jyqHwYDnHHGUxtNSE=",29.70697,-95.47586,"6703 Chimney Rock Rd","Bellaire","TX","77401","26420"],
@@ -200,7 +201,7 @@
 ["zesq3oviAEyrOPRQNgakM2ebBAA=",32.72485,-97.42337,"6411 Camp Bowie Blvd, Suite C","Fort Worth","TX","76116","19100"],
 ["kqvei7Y42OXCqefRrN8SQWsM694=",32.74679,-96.99497,"117 N Belt Line Road","Grand Prairie","TX","75050","19100"],
 ["Sf4D-M3hF26wTnymTIFW-7-BtXU=",32.93073,-97.06236,"1200 Texan Trail, Suite 300","Grapevine","TX","76051","19100"],
-["M74aVGTQ1KNsnMIfj1-0ltyeiG4=",29.79367,-95.44605,"7232 Wynnwood Ln","Houston","TX","77008","26420"],
+["M74aVGTQ1KNsnMIfj1-0ltyeiG4=",29.79367,-95.44605,"7232 Wynnwood Lane","Houston","TX","77008","26420"],
 ["xTOK4tYZHwpTD3MFX5Gl9nSVtJc=",29.65585,-95.25787,"7803 Hansen Rd","Houston","TX","77061","26420"],
 ["H-wzopzPJ9TMpNfK1JPghKPAQ2U=",29.93525,-95.21843,"11321 N Sam Houston Parkway E","Humble","TX","77396","26420"],
 ["e91Fj4wHQo8jdblbB7BzT5_hP2A=",32.84953,-97.16755,"1840 Norwood Plaza, Suite 100","Hurst","TX","76054","19100"],

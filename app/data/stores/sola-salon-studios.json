@@ -1,5 +1,6 @@
 {"brand":"Sola Salon Studios","fields":["id","lat","lng","street","city","state","zip","metro"],
-"changes":[],
+"changes":[["2026-12-26", "opened", "27571 Puerta Real Suite 17", "Mission Viejo", "CA", "92691", "31080"],
+["2026-12-26", "opened", "2100 East Whitestone Blvd", "Cedar Park", "TX", "78613", "12420"]],
 "stores":[
 ["brLFU6G34fCx17ZfILfa05b8UXM=",33.5216,-86.72741,"4500 Montevallo Rd., Suites B105-108","Birmingham","AL","35210",""],
 ["vvQm1kCHrrwGGCNV5spjJjCp7Io=",33.46067,-86.81949,"808 Green Springs Hwy., Suite 124","Homewood","AL","35209",""],
@@ -99,6 +100,7 @@
 ["4cBuaeEwfGU4Q3gnKPR1SYONApI=",34.044,-118.46818,"12121 Wilshire Blvd., Suite 102","Los Angeles","CA","90025","31080"],
 ["Oruhbwp2MFFLoS175o3A_pDb-0s=",34.06267,-118.35424,"5773 Wilshire Blvd, Suite M-105","Los Angeles","CA","90036","31080"],
 ["1D5pFwXTCSS9HtNwHbSAfhiWqC4=",33.68565,-117.1688,"29787 Antelope Rd., Suite 100","Menifee","CA","92584","40140"],
+["DuOOIubNyRg0d_6M31Vb2rmTahE=",33.5621,-117.67081,"27571 Puerta Real Suite 17","Mission Viejo","CA","92691","31080"],
 ["0TWeu7MMsH_4VkNku_RnBf3Yb9Q=",37.66956,-120.99224,"1700 McHenry Ave., Suite 56","Modesto","CA","95350",""],
 ["bHDbTXRatY5gI7SGUdvHrrMKgb4=",37.66871,-120.9922,"1700 McHenry Ave., Suite 60","Modesto","CA","95350",""],
 ["VFSFq6DOHHXQlaxhxTfFar9TF0Q=",34.13783,-118.01097,"530 W. Huntington Dr.","Monrovia","CA","91016","31080"],
@@ -639,6 +641,7 @@
 ["9HyupVkReethcvZak8q2sCKPhsY=",30.10462,-94.17866,"6530 Delaware St.","Beaumont","TX","77706",""],
 ["oejjEM-tenueTW2Zq875D1kE-M4=",30.31182,-97.94645,"3944 S. FM 620, Building 9","Bee Cave","TX","78738","12420"],
 ["RE7nAztG4bcziYj8sYbc4qBs9cw=",30.6663,-96.32257,"3100 Wildflower Dr., Suite 304","Bryan","TX","77802",""],
+["n2XjHDL_1s9hZNaImyv7zufCtRU=",30.52935,-97.79729,"2100 East Whitestone Blvd","Cedar Park","TX","78613","12420"],
 ["ibZjtSxXAURCKVnOCkRqJvXaMz4=",30.58306,-96.28754,"1748 Rock Prairie Rd.","College Station","TX","77845",""],
 ["8saI7agOC7Va_k9IehYtWTYup_A=",32.89033,-97.14635,"5611 Colleyville Blvd., Suite 240","Colleyville","TX","76034","19100"],
 ["nUy6sXbB6bd-R6vcBb4yoUHU7lo=",29.97451,-95.64444,"14150 Huffmeister Rd, Suite 150","Cypress","TX","77429","26420"],

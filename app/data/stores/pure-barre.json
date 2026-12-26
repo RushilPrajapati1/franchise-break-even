@@ -1,5 +1,6 @@
 {"brand":"Pure Barre","fields":["id","lat","lng","street","city","state","zip","metro"],
-"changes":[],
+"changes":[["2026-12-26", "opened", "2609 Johnson Street", "San Angelo", "TX", "76904", ""],
+["2026-12-26", "closed", "1459 West Schaumburg Road, Unit B", "Schaumburg", "IL", "60194", "16980"]],
 "stores":[
 ["TdFr49z4tngkZNZKpB28R5HY1xk=",61.18692,-149.86952,"3700 Old Seward Highway, Suite 5","Anchorage","AK","99503",""],
 ["UUESoW_dYgNs6Y6COpRFXWYycvk=",32.58598,-85.43739,"2415 Moores Mill Road, Suite 240","Auburn","AL","36830",""],
@@ -210,7 +211,6 @@
 ["PVOwg70Jg5pG6miIHQdF825KAxE=",41.77464,-88.14929,"50 S Main St, Suite 112","Naperville","IL","60540","16980"],
 ["QdtI959V5B6lYKshK65WqiKKF5k=",41.61801,-87.85437,"14932 LaGrange Road","Orland Park","IL","60462","16980"],
 ["cxepzErA0gs-QC2QDZdViMEOYJ0=",42.01191,-87.83112,"110 N Northwest Highway, Suite B1-D","Park Ridge","IL","60068","16980"],
-["SwAhCCivKHuJuec4tmpey4vervE=",42.02545,-88.11708,"1459 West Schaumburg Road, Unit B","Schaumburg","IL","60194","16980"],
 ["EF3XDusxmStcp63qTYwNt4fvglM=",41.98107,-88.34278,"454 Redington Drive, Suite G","South Elgin","IL","60177","16980"],
 ["rZ1YGmY2Lnr-7_pv_hmwWj8Zgr4=",42.24453,-87.94936,"654 Hawthorn Center","Vernon Hills","IL","60061","16980"],
 ["jom35nJPyVODOdaraFekZoIFS30=",41.82964,-88.10026,"33 Rice Lake Square","Wheaton","IL","60189","16980"],
@@ -546,6 +546,7 @@
 ["MrwUyqoUazxLH-yCOkDRLvT_KLE=",33.25995,-96.78526,"1921 N. Preston Road, Suite 70","Prosper","TX","75078","19100"],
 ["xJGo92M0kDhAXhY3spOm9I9_ZjU=",32.97633,-96.72252,"322 West Campbell Road","Richardson","TX","75080","19100"],
 ["f_cG5TMQ8tai6YLG27L4Px-fm9k=",30.49559,-97.6538,"2051 Gattis School Road, Suite 160","Round Rock","TX","78664","12420"],
+["oxb57XexR_nGyFY1fEoIVoSKImc=",31.43334,-100.46331,"2609 Johnson Street","San Angelo","TX","76904",""],
 ["72Hiv9-I1IwQGpxSThdLq0g55KE=",29.55187,-98.57319,"11703 Huebner Road, Suite 112","San Antonio","TX","78230","41700"],
 ["LuhVhEEIyFhmNw2SV0cHTL7ex0g=",29.64247,-98.45617,"21019 US Highway 281 South, Suite 826","San Antonio","TX","78258","41700"],
 ["mRo-VEhUTzc_OZ5vDeqGMScUUR8=",29.58598,-95.63388,"4857 Sweetwater Boulevard","Sugar Land","TX","77479","26420"],
