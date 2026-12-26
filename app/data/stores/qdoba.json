@@ -1,5 +1,5 @@
 {"brand":"Qdoba","fields":["id","lat","lng","street","city","state","zip","metro"],
-"changes":[],
+"changes":[["2026-12-26", "closed", "1008 Fort Union Blvd", "Midvale", "UT", "84047", "41620"]],
 "stores":[
 ["fxwxN3eykdrFDmv0FIQyZKgugVo=",61.22703,-149.73958,"1102 N Muldoon Rd","Anchorage","AK","99504",""],
 ["rkTLU4gKiyINtsLvvwkS9_zCvsc=",61.1431,-149.8475,"1900 E 85th Ct","Anchorage","AK","99507",""],
@@ -750,7 +750,6 @@
 ["lxOYfXB3bohoXHygyW6NuXPyobk=",29.88779,-97.94307,"100 W Woods St","San Marcos","TX","78666","12420"],
 ["nYxxoFt41EahpvuPSzwSi0tG4UY=",33.8747,-98.53912,"3201 Lawrence Rd","Wichita Falls","TX","76308",""],
 ["bCNM7nGG0crc1oLtKLGYIoC8TMk=",41.14078,-112.06492,"1867 N 2000 W","Clinton","UT","84015",""],
-["077h_w17P1Od0S4xrpwoORFxHeg=",40.62237,-111.86264,"1008 Fort Union Blvd","Midvale","UT","84047","41620"],
 ["7kohgyQ6NuR_vOOLJkVId0ME15A=",41.1925,-111.94497,"3910 W Campus Dr","Ogden","UT","84408",""],
 ["M2r8z5mIo2g5RPl9uAw9x21qFtw=",40.7624,-111.83742,"315 South 1850 East","Salt Lake City","UT","84112","41620"],
 ["plnRx9YYBAH0kvzd0sI_Xuu__fA=",37.10353,-113.56587,"S 900 E St","St. George","UT","84770",""],

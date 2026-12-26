@@ -1,5 +1,5 @@
 {"brand":"Carl's Jr.","fields":["id","lat","lng","street","city","state","zip","metro"],
-"changes":[],
+"changes":[["2026-12-26", "opened", "818 W. Shaw Avenue", "Clovis", "CA", "93612", "23420"]],
 "stores":[
 ["cviCRM6Kt1UlVOOM-Of_Yn9FuHg=",61.13724,-149.83914,"2242 Abbott Road","ANCHORAGE","AK","99507",""],
 ["iPlGQex2nAlHgnLN8_e9JqkVNUw=",61.19484,-149.89536,"650 W NORTHERN LIGHTS BLVD","Anchorage","AK","99503",""],
@@ -166,6 +166,7 @@
 ["8b_HypaA0VPhdC_of6mvPZmC63w=",38.93063,-122.61867,"15895 Dam Road Ext","Clearlake","CA","95422",""],
 ["BSdUBhoAb7kgafAImMlrXvgzCDA=",36.83781,-119.69715,"1125 Herndon Ave","Clovis","CA","93612","23420"],
 ["G-whVxmUPXC2IaYUAm5Tyct4Nj8=",36.80925,-119.70068,"1930 Clovis Ave","Clovis","CA","93612","23420"],
+["GLo-J_9XgUJPC-CoMGD8vTjqJYY=",36.8081,-119.72763,"818 W. Shaw Avenue","Clovis","CA","93612","23420"],
 ["-t11X1F65Iw6Rz39JV92pOrniDY=",33.71744,-116.17135,"45761 Dillon Rd Ste B","Coachella","CA","92236","40140"],
 ["p-JZMgTxBXDNagRD8eVKjRyfrK8=",33.68363,-116.18206,"50-087 Harrison St","Coachella","CA","92236","40140"],
 ["alOE7_LNCAEI9MU4f_TNQpSOogs=",36.25299,-120.24999,"25167 W Dorris Ave","Coalinga","CA","93210","23420"],
@@ -725,7 +726,7 @@
 ["MnEZtjritJ3aWeK_N8p9KNLQ3Zc=",35.65918,-105.97428,"1640 St Michaels Dr","Santa Fe","NM","87505",""],
 ["wvu64LBLcuksmgu6hYqb0T4BvVU=",34.94675,-104.63789,"1028 State Highway 156","Santa Rosa","NM","88435",""],
 ["TYN_ZDKUZNXqTOM3GhbP9zbm7fM=",40.72361,-116.10704,"2001 Nv-766","Carlin","NV","89822",""],
-["fdr5pzWOtD-U4Nfz99JxmiElvyk=",39.15598,-119.76745,"1250 S. Carson ST","Carson City","NV","89701",""],
+["Cazi65n43YwRgXnmsgkFN4Cr3Wc=",39.15598,-119.76745,"1250 S. Carson ST","Carson City","NV","89701",""],
 ["DvtpSa1jprTe_xcrnGgZE4pO59E=",39.24187,-114.86917,"1701 Great Basin Road","Ely","NV","89301",""],
 ["zZLhclRDkzTCLgO3xrhKjvcd9fE=",36.03579,-115.04634,"146 N Stephanie St","Henderson","NV","89074","29820"],
 ["s428HPp9lwa1YmgNYAQauItwn8s=",36.03678,-114.99291,"340 W Lake Mead Pkwy","Henderson","NV","89015","29820"],

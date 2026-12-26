@@ -1,5 +1,5 @@
 {"brand":"Del Taco","fields":["id","lat","lng","street","city","state","zip","metro"],
-"changes":[],
+"changes":[["2026-12-26", "opened", "4310 N. Academy Blvd.", "Colorado Springs", "CO", "80918", ""]],
 "stores":[
 ["DCwp2QC9YF6Ij0uwIchwi-mDZdQ=",34.70951,-86.67673,"7003 Cabela Dr","Huntsville","AL","35806",""],
 ["-S7DHWAxfHH5D93bUsXN8IS_F9I=",35.22275,-112.49748,"950 Old Hwy 66","Ash Fork","AZ","86320",""],
@@ -393,6 +393,7 @@
 ["ue6LrLpHqjiKv84LAq3XR43T63c=",39.42327,-104.87894,"6383 Promenade Parkway","Castle Rock","CO","80109","19740"],
 ["5wI-EklkMnGlTIuXbQZOVdshlJ8=",39.59453,-104.85903,"11155 East Arapahoe Rd.","Centennial","CO","80112","19740"],
 ["CqCES1zZTNZyPPxYvTduQhye_UQ=",38.85656,-104.72261,"1645 Space Center Dr","Colorado Springs","CO","80915",""],
+["JoBm1lGrcCL4xr-1wnpcag6kcRY=",38.89415,-104.75882,"4310 N. Academy Blvd.","Colorado Springs","CO","80918",""],
 ["T98cC6bEEcUNR1H9LVUzOxF923o=",38.94754,-104.80326,"8020 N. Academy Blvd","Colorado Springs","CO","80920",""],
 ["LJL8ep9wov_9GH10JfRMMyLxPgw=",39.88521,-104.77454,"18260 East 104th Ave.","Commerce City","CO","80022","19740"],
 ["imqSvKXVFbjWJgdG-qYpezetvzM=",39.78532,-104.89452,"8100 Northfield Blvd","Denver","CO","80238","19740"],

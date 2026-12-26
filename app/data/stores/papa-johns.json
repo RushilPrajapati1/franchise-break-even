@@ -1,5 +1,5 @@
 {"brand":"Papa Johns","fields":["id","lat","lng","street","city","state","zip","metro"],
-"changes":[],
+"changes":[["2026-12-26", "closed", "1035 TREMONT ST", "BOSTON", "MA", "02120", "14460"]],
 "stores":[
 ["zqUiWBTYH6jN4dcSFbS3e5OWjfA=",61.22128,-149.77909,"360 BONIFACE PKWY","Anchorage","AK","99504",""],
 ["XTjzc6QwXWS2M13KiwzN11lEC58=",61.19502,-149.89635,"700 W. NORTHERN LIGHTS BLVD","Anchorage","AK","99503",""],
@@ -1349,7 +1349,6 @@
 ["SWxEKzDkIJZDV2EJyFCEKa1fOX0=",30.48085,-90.86431,"28977 La Hwy 447","Walker","LA","70785",""],
 ["LjC6rvBjBPch_vHW8whDVuWI3Ns=",30.64844,-91.19245,"19900 LA-964","Zachary","LA","70791",""],
 ["2mCHDwPcjaImxJ18L8-nMJEX6-8=",42.36815,-72.53517,"181 UNIVERSITY DR","Amherst","MA","01002",""],
-["XU8J_PwGKNE29TIRJsyfXmXmlzU=",42.33664,-71.08569,"1035 TREMONT ST","BOSTON","MA","02120","14460"],
 ["GTiyrR8Bj-nt3kOvJ8Ju-ZCVPbk=",42.2995,-71.06056,"1501 Dorchester Ave","Boston","MA","02122","14460"],
 ["cU2qY9eXB3Yt_8-PNA7qNRH2zK4=",42.3492,-71.16295,"533 Washington Street","Brighton","MA","02135","14460"],
 ["wkUM4MKjYCQyrswWLtugeF9ouTk=",42.07101,-71.04459,"662 BELMONT ST","Brockton","MA","02301","14460"],
