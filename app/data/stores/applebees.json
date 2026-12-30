@@ -1,5 +1,5 @@
 {"brand":"Applebee's","fields":["id","lat","lng","street","city","state","zip","metro"],
-"changes":[],
+"changes":[["2026-12-30", "closed", "2851 Plank Road", "Fredericksburg", "VA", "22401", "47900"]],
 "stores":[
 ["nYCNrGTkwUEcWbmXBfk4A4XqjBw=",61.18128,-149.88793,"4331 Credit Union Drive","Anchorage","AK","99503",""],
 ["_u3h-1G6qsN2HuJ_l_FSQj8x818=",34.78411,-86.94113,"1331 Hwy. 72 East","Athens","AL","35611",""],
@@ -1341,7 +1341,6 @@
 ["lO8Q2AfDMVhQDPR5Ihc0iBEkdVs=",38.85999,-77.39014,"12970 Fair Lakes Shopping Ctr","Fairfax","VA","22033","47900"],
 ["c3_XIJweA3_TGeD-UZvlDWQH-LE=",37.27673,-78.39847,"1808 S. Main St.","Farmville","VA","23901",""],
 ["NuvG-lNrfGV9oGOS9el-PUrKjTU=",36.66928,-76.95066,"1396 Armory Drive","Franklin","VA","23851",""],
-["QV1XKrb2e5cXrKMn7xyx4vhBrNQ=",38.29697,-77.50988,"2851 Plank Road","Fredericksburg","VA","22401","47900"],
 ["DPFToH68crPs9DHoBxemUI_IIO0=",38.96305,-78.19053,"45 Riverton Commons Plaza","Front Royal","VA","22630","47900"],
 ["cdUPRV8wvCx7YDkWnxk1haSdYCo=",36.6914,-80.88308,"1126 E. Stuart Dr.","Galax","VA","24333",""],
 ["fouT-dnqyGPxTa2QuxysnCfuoAY=",37.64044,-77.56169,"9601 W Broad St","Glen Allen","VA","23060",""],

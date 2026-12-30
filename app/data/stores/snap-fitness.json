@@ -1,5 +1,5 @@
 {"brand":"Snap Fitness","fields":["id","lat","lng","street","city","state","zip","metro"],
-"changes":[],
+"changes":[["2026-12-30", "opened", "110 Maple St.", "Bingen", "WA", "98605", ""]],
 "stores":[
 ["ywSjv4Jurp4W5HpZVgvvjqBSnY0=",33.99708,-86.09425,"977 Gilbert Ferry Rd SE, Suites P & Q","Attalla","AL","35954",""],
 ["wuQkhkVyaVFYyoDGszi17Fzusmk=",33.17937,-86.61057,"208-A W College St","Columbiana","AL","35051",""],
@@ -412,6 +412,7 @@
 ["92u7_YpnbJK1sqxa0UQubXFqS-c=",44.57032,-72.59356,"125 Munson Ave","Morrisville","VT","05661",""],
 ["UE5UQhXqMrnDE9hQQ0iXHfbAUsU=",43.32,-72.50569,"363 River St, Suite 104","Springfield","VT","05156",""],
 ["ghKRVY8_5A4o6sNx3F-G9eZGJHo=",45.78068,-122.56072,"2312 W Main St","Battle Ground","WA","98604","38900"],
+["_Kyz7Fk_2BGBONg56BwgPkWkONA=",45.71478,-121.4649,"110 Maple St.","Bingen","WA","98605",""],
 ["MyZKAJs0Qfk9xz8JoljVQcjWvEo=",47.60873,-122.62931,"1600 NE Roseway Ln, Suite 120","Bremerton","WA","98311",""],
 ["oOdwO6J5vh6NzaTKhJvVZsOQjH4=",47.50678,-117.56472,"2726 1st St","Cheney","WA","99004",""],
 ["CHXxiD8-ZxFj231SdMIiLntmszo=",46.39939,-117.06164,"1620 13th St","Clarkston","WA","99403",""],

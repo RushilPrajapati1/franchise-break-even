@@ -1,5 +1,5 @@
 {"brand":"Scooter's Coffee","fields":["id","lat","lng","street","city","state","zip","metro"],
-"changes":[],
+"changes":[["2026-12-30", "opened", "6961 E Michigan Ave", "Saline", "MI", "48176", ""]],
 "stores":[
 ["4FpViFrQGDx7CAzwiO4aIcht36A=",34.27769,-86.20957,"7529 US Highway 431","Albertville","AL","35950",""],
 ["x9TSCK59zuP6OfES2e0sS0l8Dmk=",32.92267,-85.95929,"4141 Hwy 280","Alexander City","AL","35010",""],
@@ -428,6 +428,7 @@
 ["3kpivY_Xo2D98bE_GzV8BztHLX0=",42.73405,-84.50208,"3335 E Michigan Ave","Lansing","MI","48912",""],
 ["mypUen6oASqNavrojBuZKZRo1zs=",42.42574,-83.37449,"19100 Farmington Rd.","Livonia","MI","48152","19820"],
 ["4N-zG-HLUSoX39fUhKJv2wRN0fE=",42.35874,-83.47855,"1490 W Ann Arbor Rd","Plymouth","MI","48170","19820"],
+["fjXulglfku9qcZAIlV8WdcpWe2o=",42.18625,-83.7346,"6961 E Michigan Ave","Saline","MI","48176",""],
 ["bP_jsDZbGru20RnGBb7lr3ZAg0E=",42.58658,-83.03027,"39890 Van Dyke Ave.","Sterling Heights","MI","48313","19820"],
 ["gFKeaeA6AIdtPhPCwJUGLLAiQ2g=",42.23361,-83.26913,"10025 Telegraph Rd.","Taylor","MI","48180","19820"],
 ["kDohJElN5LDpULYjJzk1QyUSsEs=",43.65293,-93.35844,"810 Marshall St","Albert Lea","MN","56007",""],

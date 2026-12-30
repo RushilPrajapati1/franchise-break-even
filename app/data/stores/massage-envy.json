@@ -1,5 +1,5 @@
 {"brand":"Massage Envy","fields":["id","lat","lng","street","city","state","zip","metro"],
-"changes":[],
+"changes":[["2026-12-30", "closed", "701 N Milwaukee Avenue", "Wheeling", "IL", "60090", "16980"]],
 "stores":[
 ["ew2f0l0MjkQx85Rgl4DyWHNx1YE=",61.14038,-149.86514,"8840 Old Seward Hwy","Anchorage","AK","99515",""],
 ["k52LETVtxJo0g6RgG_U2AvpWmVE=",32.60962,-85.43027,"2431 East Glenn Ave.","Auburn","AL","36830",""],
@@ -421,7 +421,6 @@
 ["NvmV7VIB7m2Pe3t0T7MDVOcu6Q4=",41.54779,-87.79411,"7270 W 191st St","Tinley Park","IL","60477","16980"],
 ["ygEhXgKmZnWkdBIBiy7beOh6zWY=",42.23974,-87.94798,"700 N. Milwaukee Ave","Vernon Hills","IL","60061","16980"],
 ["vdoEcjAsoK9P_E77-vviiD1m4RY=",41.83148,-88.09889,"211 Rice Lake Square","Wheaton","IL","60189","16980"],
-["VIpaLS78poVNyv720plN9s6jzjs=",42.15089,-87.91283,"701 N Milwaukee Avenue","Wheeling","IL","60090","16980"],
 ["SsVlw2DqguU4eIlVOk_kESWqmxU=",42.0811,-87.75649,"3232 Lake Ave","Wilmette","IL","60091","16980"],
 ["EZGK52b1eBKfbGDYp164BFJqvoE=",39.76487,-86.32751,"10960 E US Hwy 36","Avon","IN","46123","26900"],
 ["3ZK2nQi_e9XJXXVcv7EKTyMauO0=",39.85661,-86.39553,"311 W Northfield Drive","Brownsburg","IN","46112","26900"],

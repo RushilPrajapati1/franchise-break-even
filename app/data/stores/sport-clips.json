@@ -1,5 +1,6 @@
 {"brand":"Sport Clips","fields":["id","lat","lng","street","city","state","zip","metro"],
-"changes":[["2026-12-26", "closed", "8259 Laguna Blvd", "Elk Grove", "CA", "95758", "40900"],
+"changes":[["2026-12-30", "closed", "4981 Tuttle Crossing Boulevard", "Dublin", "OH", "43016", "18140"],
+["2026-12-26", "closed", "8259 Laguna Blvd", "Elk Grove", "CA", "95758", "40900"],
 ["2026-12-26", "closed", "319 Franklin Avenue", "Wyckoff", "NJ", "07481", "35620"],
 ["2026-12-26", "closed", "810 N Dixie Dr", "Clute", "TX", "77531", "26420"]],
 "stores":[
@@ -1078,7 +1079,6 @@
 ["w6Vk0y5ZSF_Aar0ZWRR6NtU65n0=",39.63516,-84.2143,"2331 Miamisburg Centerville Rd.","Dayton","OH","45459",""],
 ["BHynlelMlYTbizi24jRDGORZxh4=",39.65227,-84.10917,"6004 Wilmington Pike","Dayton","OH","45459",""],
 ["2vXxBS6pUZWpga1i0IOEbtvYMf8=",40.26359,-83.06747,"50 Coughlin Lane, Suite C","Delaware","OH","43015","18140"],
-["ACPIKBZLqZOfdH7RnBrWcZZ-uWk=",40.07633,-83.12763,"4981 Tuttle Crossing Boulevard","Dublin","OH","43016","18140"],
 ["LyzsBYPNsdf6dZgxd3fLvZcZ7aI=",40.10359,-83.15629,"6730 Perimeter Loop Road","Dublin","OH","43017","18140"],
 ["dPV1OoMOGZiKItvAaLuQdJGI-V0=",40.1208,-83.09216,"7593 Sawmill Road","Dublin","OH","43016","18140"],
 ["3ILr8JRy2HyoklfPs2ntQr1xy_I=",39.86168,-84.28344,"1088 South Main Street","Englewood","OH","45322",""],

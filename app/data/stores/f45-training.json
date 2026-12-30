@@ -1,5 +1,6 @@
 {"brand":"F45 Training","fields":["id","lat","lng","street","city","state","zip","metro"],
-"changes":[],
+"changes":[["2026-12-30", "closed", "3757 S Gilbert Rd, Gilbert, AZ 85297", "", "AZ", "", "38060"],
+["2026-12-30", "closed", "5855 Preston rd Frisco, TX 75034", "", "TX", "", "19100"]],
 "stores":[
 ["FEqE082ktSP8VODwQhA48zhBaII=",32.62014,-85.45588,"1188 Opelika Rd, 700-1, Auburn, AL 36830, USA","","AL","",""],
 ["v8CXJkshWH3dI1RymKWy6DlW4hA=",30.59972,-87.89905,"1501 US-98, Daphne, AL 36526, USA","","AL","",""],
@@ -19,7 +20,6 @@
 ["5M31R47AtW6r1eDrqn7XTC04JZw=",33.29968,-111.7453,"2810 S Market St, Gilbert, AZ 85295, USA","","AZ","","38060"],
 ["SNx3Ll4wqHi5OOXVPR8f_H8xbKI=",33.74183,-111.97824,"28230 N Tatum Blvd, Cave Creek, Arizona 85331, USA","","AZ","","38060"],
 ["uIJ2x86urciFEgHANII1PW4t-C8=",33.49069,-111.9264,"3712 N Scottsdale Rd, Scottsdale, AZ 85251, USA","","AZ","","38060"],
-["cberxB9y2zIz0usbm4ILNucKURM=",33.28188,-111.78864,"3757 S Gilbert Rd, Gilbert, AZ 85297","","AZ","","38060"],
 ["aLfdRHyKQSDvZbXQX1F8TpuYhXE=",33.32299,-111.71969,"4049 E Williams Field Rd, Gilbert, AZ 85295, USA","","AZ","","38060"],
 ["_8vLQ41UbMcy_CxZIUsqXOxyLX8=",33.86663,-112.14679,"42101 N 41st Dr, Anthem, AZ 85086, USA","","AZ","","38060"],
 ["PAw9x1N4d4CiAALRwpK6gOfX-Qs=",33.43372,-111.92737,"430 N Scottsdale Rd, Tempe, AZ 85281, USA","","AZ","","38060"],
@@ -597,7 +597,6 @@
 ["Oi-g3Csi9e1jN4SQNHSRWNDpn9g=",29.71858,-95.81007,"4950 Katy-Gaston Rd, Katy, TX 77494, USA","","TX","","26420"],
 ["PhQLYnD3yMUMr6P9oRbY00IhZCk=",30.26506,-97.73847,"500 E 4th St, Austin, TX 78701, USA","","TX","","12420"],
 ["lfFyl1g5ecUTbwQ2lnQXiTHpNwg=",32.45716,-96.98652,"550 Hawkins Run Road, Midlothian, TX 76065, USA","","TX","","19100"],
-["VqBkFAHxWf4VoHzgz_er4ISBy2g=",33.12746,-96.80566,"5855 Preston rd Frisco, TX 75034","","TX","","19100"],
 ["GEO8zIXLYKOj7xk8hVIayEcrqbI=",32.69961,-97.41334,"5912 Convair Dr suite 200, Fort Worth, TX 76109, USA","","TX","","19100"],
 ["tJkoEkKVqAr9OTT3Tdigr9WrLno=",31.89385,-102.31562,"6046 Eastridge Rd, Odessa, TX 79762, USA","","TX","",""],
 ["w2_A65kUECZxk25WqDOX9wT7s0U=",33.02696,-96.83119,"6100 W. Park suite 200 Plano, TX 75093 F45 Willow Bend","","TX","","19100"],

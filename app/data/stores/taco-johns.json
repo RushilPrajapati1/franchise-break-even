@@ -1,5 +1,6 @@
 {"brand":"Taco John's","fields":["id","lat","lng","street","city","state","zip","metro"],
-"changes":[],
+"changes":[["2026-12-30", "closed", "4650 S. 5th Street", "Milwaukee", "WI", "53207", "33340"],
+["2026-12-30", "closed", "6749 W. Greenfield Avenue", "West Allis", "WI", "53214", "33340"]],
 "stores":[
 ["XhTBRuPwfNGUjn1HpcS4uFmrXqs=",35.27862,-93.11147,"1819 E Main St","Russellville","AR","72801",""],
 ["zL3g6kbD-kd52X827psiXut-mMQ=",40.30518,-104.98418,"SWC I-25/Hwy 56, Exit 200","Berthoud","CO","80513",""],
@@ -285,7 +286,6 @@
 ["lQOj3KBvV8MpnnCFo0YLvJ1Z0uw=",44.88601,-91.41937,"2982 Commercial Blvd","Lake Hallie","WI","54729",""],
 ["7fbv_BPV5oKFm_e1FWQhBFbnvjc=",44.67465,-90.16751,"813 N Central Ave","Marshfield","WI","54449",""],
 ["zN6tERavzXbUVnLcIW5o8peQmy4=",44.90059,-91.93127,"1526 N Broadway St","Menomonie","WI","54751",""],
-["mjv_bV86pi4PkRn8ROy4BBL6UP0=",42.96034,-87.91595,"4650 S. 5th Street","Milwaukee","WI","53207","33340"],
 ["Vt6oIxpgsPFQ3WyxHfPGAXHD3Jw=",43.04989,-89.32553,"6305 Monona Dr","Monona","WI","53716",""],
 ["jNPyBAZJTf0_YvXR7Rupz2AQXKs=",44.01816,-88.56778,"105 N Sawyer St","Oshkosh","WI","54902",""],
 ["DNlUKVxsP9CQcvU0OB15kZHwWuw=",44.57981,-91.20932,"12910 Cox Lane","Osseo","WI","54758",""],
@@ -297,7 +297,6 @@
 ["iafj5RfSrzr3mFZB0x3pE5ynubg=",46.70817,-92.10465,"2437 Tower Ave","Superior","WI","54880",""],
 ["1vr5HhGJkw8nejL1CvDGMj8G5cE=",43.00638,-88.23132,"317 N Grand Ave","Waukesha","WI","53186","33340"],
 ["2xLwXUHSJtSECHlOAGSuElTrSNs=",44.06861,-89.26643,"W7684 State Rd 21","Wautoma","WI","54982",""],
-["f5REJZntRNW82KG1reICFv1WTgM=",43.01669,-87.99731,"6749 W. Greenfield Avenue","West Allis","WI","53214","33340"],
 ["PPiVnQnyDuC4kK0yo2tx-w87jl8=",43.3995,-88.18117,"1750 S Main St.","West Bend","WI","53095","33340"],
 ["MdbIlWYame7nNna_33MTmrwC2R8=",44.38789,-89.81907,"610 E Grand Ave","Wisconsin Rapids","WI","54494",""],
 ["a774CEUh7XqddvBIWk7M1tmcWwo=",44.83172,-89.16859,"412 N Genesee St","Wittenberg","WI","54499",""],

@@ -1,5 +1,5 @@
 {"brand":"Primrose Schools","fields":["id","lat","lng","street","city","state","zip","metro"],
-"changes":[],
+"changes":[["2026-12-30", "opened", "9828 Karsten Blvd. Iowa Colony, TX 77583", "", "TX", "", "26420"]],
 "stores":[
 ["ScsJ8TcuC_PzWRa1Mewmz2WEeGs=",34.72608,-86.7883,"117 Field View Lane Madison, AL 35756","","AL","",""],
 ["PjBsj9Nk3LNvFq5hn9KBLf_F_kc=",34.71003,-86.74586,"124 Plaza Boulevard Madison, AL 35758","","AL","",""],
@@ -545,6 +545,7 @@
 ["LO6L6n-9GgXUrHhNBHFMsjoc8PE=",33.15464,-96.86415,"9166 Teel Parkway Frisco, TX 75034","","TX","","19100"],
 ["qLDQfFTzDuL7aa23Lr-qWqdfkcE=",29.82041,-95.42149,"919 Judiway Street Houston, TX 77018","","TX","","26420"],
 ["V6hUV5v-vxd-5Ovki_9fw2A_dbM=",29.92389,-95.6144,"9701 Wortham Blvd. Houston, TX 77065","","TX","","26420"],
+["E26pAAfw11qW_ot2DkHPFOaZERU=",29.44043,-95.43267,"9828 Karsten Blvd. Iowa Colony, TX 77583","","TX","","26420"],
 ["kB5WDK5srmInoLvpRGHDxBcN4Fg=",32.91316,-97.34881,"9840 Blue Mound Rd. Fort Worth, TX 76131","","TX","","19100"],
 ["uiuSCOY7B1TJrMo8isZH6c66P5A=",39.1216,-77.54101,"101 Pipestone Plaza NE Leesburg, VA 20176","","VA","","47900"],
 ["Nrck8BUmWwhCVokvbvfHT0teWU0=",37.3601,-77.4957,"11351 Iron Creek Road Chester, VA 23831","","VA","",""],

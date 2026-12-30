@@ -1,5 +1,6 @@
 {"brand":"Gold's Gym","fields":["id","lat","lng","street","city","state","zip","metro"],
-"changes":[["2026-12-26", "opened", "", "", "WA", "", "42660"]],
+"changes":[["2026-12-30", "closed", "", "", "TN", "", ""],
+["2026-12-26", "opened", "", "", "WA", "", "42660"]],
 "stores":[
 ["NNILIAuCR8IqWMepOMObqzXf5Hw=",36.58488,-121.89391,"","","CA","",""],
 ["RJlFBAMLLn-DW00uLK9tLddE3_M=",38.72063,-121.29163,"","","CA","","40900"],
@@ -82,7 +83,6 @@
 ["5V13ZLBJrnRUflD7yYfypNal6_U=",35.66761,-88.85887,"","","TN","",""],
 ["82sL7r7foOyD3cKiCyYywkh1fyU=",35.92311,-83.86671,"","","TN","",""],
 ["CAG89zG0X5hDOE4R0dlel3mNS1Q=",35.89373,-84.13747,"","","TN","",""],
-["K-lmqo59aDSXJPkN4YLidORp_nw=",35.05172,-85.31291,"","","TN","",""],
 ["OQ9OM8Tdsk8wEpRxABAFUj3in58=",35.92306,-84.06271,"","","TN","",""],
 ["UCRw8DLJ49VXQzoy6X2mM8FQpAs=",35.86821,-86.38916,"","","TN","","34980"],
 ["V91eDdhx9PM1M7BpKuAuxdtt4yU=",36.00538,-84.25671,"","","TN","",""],
